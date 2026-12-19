@@ -156,9 +156,86 @@ def save_report(path, title, content):
     path.write_text(f"# {title}\n\n{content.strip()}\n", encoding="utf-8")
 
 
+def run_offline_readiness(catalog):
+    """No-cost validation mode. It does not simulate AI agents or approve a site."""
+    reports_dir = ROOT / "agent-reports"
+    reports_dir.mkdir(exist_ok=True)
+    by_id = {int(agent["id"]): agent for agent in catalog}
+    try:
+        selected = sorted({int(value.strip()) for value in RAW_IDS.split(",") if value.strip()})
+    except ValueError:
+        fail("AGENT_IDS deve conter números separados por vírgula.")
+    if not selected:
+        fail("selecione pelo menos um agente especialista.")
+    if 36 not in selected:
+        selected.append(36)
+    selected = sorted(set(selected))
+    invalid = [agent_id for agent_id in selected if agent_id not in by_id or agent_id == 100]
+    if invalid:
+        fail(f"IDs inválidos ou reservados ao diretor-geral: {invalid}")
+    if 100 not in by_id:
+        fail("agente #100 (Diretor-geral) não encontrado.")
+
+    brief = BRIEF or "Briefing não informado."
+    lines = [
+        "# Execução sem custo — diagnóstico de prontidão",
+        "",
+        "**Modo:** offline, sem chamadas a modelos de IA.",
+        "**Estado:** validação estrutural concluída; agentes de IA NÃO executados.",
+        "**Importante:** este relatório não é uma aprovação de site e não autoriza publicação.",
+        "",
+        "## Briefing recebido",
+        "",
+        brief,
+        "",
+        "## Equipe preservada",
+        "",
+        f"- Catálogo carregado: {len(catalog)} perfis.",
+        f"- Especialistas selecionados: {', '.join(str(x) for x in selected)}.",
+        "- Diretor-geral #100: mantido no catálogo; revisão de IA não executada.",
+        "",
+        "## Resultado por etapa",
+        "",
+        "- Integridade básica do catálogo: PASSOU (validada pelo workflow).",
+        "- Execução de modelos de IA: BLOQUEADA — nenhuma credencial/crédito disponível.",
+        "- Pesquisa externa: NÃO EXECUTADA.",
+        "- Criação de site por IA: NÃO EXECUTADA.",
+        "- Revisão independente e QA real: NÃO EXECUTADOS.",
+        "- Publicação da prévia: BLOQUEADA até existir implementação e aprovação verificável.",
+        "",
+        "## Próximo passo sem cobrança",
+        "",
+        "O repositório pode continuar validando catálogo, sintaxe, estrutura, acessibilidade estática e arquivos. "
+        "Para geração autônoma por modelos, será necessário conectar um provedor com cota gratuita disponível "
+        "ou executar um modelo local em infraestrutura própria. Este modo não finge substituir essa capacidade.",
+    ]
+    (reports_dir / "offline-readiness.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    summary = {
+        "mode": "offline_readiness",
+        "selected_agents": selected,
+        "director_general": 100,
+        "catalog_count": len(catalog),
+        "status": "validated_without_ai",
+        "ai_agents_executed": False,
+        "preview_approved": False,
+    }
+    (reports_dir / "run-summary.json").write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    print("Modo offline concluído: catálogo validado; nenhum agente de IA foi simulado.")
+    print("A publicação permanece bloqueada porque não há site implementado nem aprovação comprovada.")
+
+
 def main():
     if not API_KEY:
-        fail("configure OPENAI_API_KEY em Settings > Secrets and variables > Actions. A chave nunca deve entrar no código.")
+        try:
+            catalog = json.loads((ROOT / "agents.json").read_text(encoding="utf-8"))
+        except Exception as exc:
+            fail(f"não foi possível ler agents.json: {exc}")
+        if len(catalog) != 100 or len({int(a["id"]) for a in catalog}) != 100:
+            fail("o catálogo precisa conter exatamente 100 agentes com IDs únicos.")
+        run_offline_readiness(catalog)
+        return
     if not BRIEF:
         fail("informe um briefing em PROJECT_BRIEF.")
     try:
