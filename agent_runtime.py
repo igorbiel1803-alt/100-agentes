@@ -175,6 +175,10 @@ def main():
         fail("AGENT_IDS deve conter números separados por vírgula.")
     if not selected:
         fail("selecione pelo menos um agente especialista.")
+    # O agente front-end #36 é incluído em toda criação para produzir a prévia navegável.
+    if 36 not in selected:
+        selected.append(36)
+    selected = sorted(set(selected))
     unknown = [agent_id for agent_id in selected if agent_id not in by_id or agent_id == 100]
     if unknown:
         fail(f"IDs inválidos ou reservados ao diretor-geral: {unknown}")
@@ -211,6 +215,17 @@ def main():
             "testes necessários e status PASSOU/FALHOU/NÃO TESTADO/BLOQUEADO. Não afirme que alterou repositórios, "
             "publicou páginas ou executou testes externos."
         )
+        if agent_id == 36:
+            user_prompt += (
+                "\\n\\nENTREGA OBRIGATÓRIA DO SITE PARA PRÉVIA: este projeto é uma solicitação de criação de site. "
+                "Produza a implementação navegável completa em arquivos dentro de client-site/, começando por client-site/index.html. "
+                "Inclua CSS, JavaScript e assets locais necessários em arquivos separados quando fizer sentido; use caminhos relativos para funcionar em /previews/latest/. "
+                "O arquivo deve ser um site real e utilizável, não um wireframe, relatório ou placeholder. "
+                "Entregue todos os arquivos por unified diff aplicável, com caminhos novos client-site/... e conteúdo completo. "
+                "Não inclua credenciais, tokens, dados pessoais inventados ou integrações falsas; formulários e pagamentos devem declarar claramente o que ainda depende de backend. "
+                "Se faltarem dados essenciais, use conteúdo demonstrativo claramente identificado e liste as pendências. "
+                "A prévia só será publicada se client-site/index.html existir e passar na validação do workflow."
+            )
         content = call_model(agent["system_prompt"], user_prompt, use_web_search=True)
         save_report(
             reports_dir / f"agent-{agent_id:03d}.md",
