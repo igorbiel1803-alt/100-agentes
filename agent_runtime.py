@@ -164,6 +164,7 @@ def main():
     try:
         catalog = json.loads((ROOT / "agents.json").read_text(encoding="utf-8"))
         premium_standard = (ROOT / "PREMIUM_STANDARD.md").read_text(encoding="utf-8")
+        agency_playbook = (ROOT / "AGENCY_PLAYBOOK.md").read_text(encoding="utf-8")
     except Exception as exc:
         fail(f"não foi possível ler catálogo ou padrão premium: {exc}")
 
@@ -197,6 +198,8 @@ def main():
             f"{repository_context}\n\n"
             "PADRÃO MESTRE OBRIGATÓRIO — APLIQUE TODAS AS REGRAS RELEVANTES:\n"
             f"{premium_standard}\n\n"
+            "MATRIZ DE PAPÉIS E GOVERNANÇA DA AGÊNCIA:\n"
+            f"{agency_playbook}\n\n"
             f"BRIEFING DESTE PROJETO:\n{BRIEF}\n\n"
             "Execute sua especialidade exclusivamente, com profundidade e decisões específicas para este negócio. "
             "PESQUISA: use a ferramenta web_search da Responses API nesta análise para pesquisar referências atuais da sua especialidade; priorize documentação oficial e registre URLs, data de consulta e achados. A pesquisa é web pela API, não uma janela visual do Google Chrome. Se a ferramenta falhar ou não estiver disponível, escreva PESQUISA EXTERNA NÃO EXECUTADA e não invente fontes. "
@@ -221,6 +224,7 @@ def main():
         review_prompt = (
             "CONTEXTO REAL DO REPOSITÓRIO — SOMENTE LEITURA:\n" + repository_context + "\n\n"
             "PADRÃO MESTRE OBRIGATÓRIO:\n" + premium_standard + "\n\n"
+            "MATRIZ DE PAPÉIS E GOVERNANÇA DA AGÊNCIA:\n" + agency_playbook + "\n\n"
             f"BRIEFING ORIGINAL:\n{BRIEF}\n\n"
             f"RELATÓRIOS DOS ESPECIALISTAS ({revision_label}):\n"
             + "\n\n".join(
@@ -249,6 +253,7 @@ def main():
             correction_prompt = (
                 "CONTEXTO REAL DO REPOSITÓRIO — SOMENTE LEITURA:\n" + repository_context + "\n\n"
                 "PADRÃO MESTRE OBRIGATÓRIO:\n" + premium_standard + "\n\n"
+                "MATRIZ DE PAPÉIS E GOVERNANÇA DA AGÊNCIA:\n" + agency_playbook + "\n\n"
                 f"BRIEFING ORIGINAL:\n{BRIEF}\n\n"
                 f"SUA ENTREGA ATUAL:\n{item['report']}\n\n"
                 f"AUDITORIA DO DIRETOR-GERAL #100:\n{review}\n\n"
