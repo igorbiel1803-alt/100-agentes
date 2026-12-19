@@ -58,7 +58,7 @@ with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as js_file
     node_check = subprocess.run(["node", "--check", js_file.name], capture_output=True, text=True)
 require(node_check.returncode == 0, "panel JavaScript syntax invalid: " + node_check.stderr[:1200])
 require("/iniciar" in html, "terminal command /iniciar missing")
-require("command-submit-github" in html, "project submission control missing")
+require('id="command-submit"' in html, "project submission control missing")
 require("site-request.yml" in html, "official site request form link missing")
 require("issues:" in (ROOT / ".github/workflows/run-agents.yml").read_text(encoding="utf-8"),
         "automatic issue trigger missing")
