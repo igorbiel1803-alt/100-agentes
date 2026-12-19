@@ -40,8 +40,8 @@ def main():
    external.append("rel=" in nearby)
  checks={
   "title":bool(re.search(r"<title>\s*[^<]+\s*</title>",source,re.I)),
-  "description":bool(re.search(r'name=["\\']description["\\']',source,re.I)),
-  "viewport":bool(re.search(r'name=["\\']viewport["\\']',source,re.I)),
+  "description":bool(re.search(r"""name=["']description["']""",source,re.I)),
+  "viewport":bool(re.search(r"""name=["']viewport["']""",source,re.I)),
   "one_h1":sum(1 for t,v in page.headings if t=="h1" and v)==1,
   "main":page.main==1,"navigation":page.nav>=1,
   "anchors":all(x in page.ids for x in page.anchors),
