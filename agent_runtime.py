@@ -201,7 +201,7 @@ def run_offline_readiness(catalog):
         "- Pesquisa externa: NÃO EXECUTADA.",
         "- Criação de site por IA: NÃO EXECUTADA.",
         "- Revisão independente e QA real: NÃO EXECUTADOS.",
-        "- Publicação da prévia: BLOQUEADA até existir implementação e aprovação verificável.",
+        "- Geração da prévia: será executada pelo gerador determinístico após esta validação; publicação depende do QA estático passar.",
         "",
         "## Próximo passo sem cobrança",
         "",
@@ -223,7 +223,7 @@ def run_offline_readiness(catalog):
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     print("Modo offline concluído: catálogo validado; nenhum agente de IA foi simulado.")
-    print("A publicação permanece bloqueada porque não há site implementado nem aprovação comprovada.")
+    print("A geração do site e o QA estático são etapas posteriores do workflow; nenhuma aprovação por IA é declarada neste modo.")
 
 
 def main():
