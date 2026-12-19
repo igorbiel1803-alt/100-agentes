@@ -16,6 +16,6 @@ jobs:
         with:
           python-version: '3.12'
       - name: Compilar runtime e gerador offline
-        run: python -m py_compile agent_runtime.py offline_site_builder.py
+        run: python -m py_compile agent_runtime.py offline_site_builder.py scripts/validate_generated_site.py
       - name: Validar catálogo, prompts e HTML
         run: python scripts/validate_project.py
