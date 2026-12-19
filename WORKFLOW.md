@@ -22,3 +22,7 @@
 
 ## Integração real de modelos de IA
 O catálogo e os prompts definem papéis, mas não criam por si só agentes autônomos. Para execução real, é necessário configurar um serviço de orquestração, provedor de modelos, credenciais seguras, permissões por ferramenta, armazenamento de estado, logs e limites de custo. Chaves devem ficar em secrets/variáveis de ambiente do servidor, nunca no navegador ou em arquivos versionados. Nenhuma credencial foi presumida ou criada neste repositório.
+
+
+## Aprovação em cinco níveis
+Cada entrega passa, conforme a natureza da tarefa, por autor, revisor par, líder de departamento, QA e diretor responsável. Qualquer reprovação devolve o item ao autor. Após correção, a cadeia reinicia no revisor par. Uma revisão automatizada do Diretor-geral não substitui um teste independente nem simula uma pessoa que não participou da execução.
