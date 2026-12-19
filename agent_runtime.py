@@ -301,6 +301,11 @@ def main():
         "# Decisão final do Diretor-geral #100\n\n" + review.strip() + "\n",
         encoding="utf-8",
     )
+    if "APROVADO PARA PRÓXIMA ETAPA" in review.upper():
+        (reports_dir / "site-preview-approved").write_text(
+            "Prévia liberada pelo Diretor-geral #100 após auditoria documental.\n",
+            encoding="utf-8",
+        )
     summary = {
         "model": MODEL,
         "selected_agents": selected,
