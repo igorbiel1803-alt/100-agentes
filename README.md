@@ -13,6 +13,7 @@ Catálogo de 100 funções especializadas, com responsabilidades individuais, en
 - `agent_runtime.py`: runtime que executa especialistas e revisão do Diretor-geral.
 - `.github/workflows/run-agents.yml`: execução manual da equipe por GitHub Actions.
 - `INTEGRATION.md`: configuração segura, seleção de agentes e limites operacionais.
+- `VISUAL_REFERENCE_STANDARD.md`: padrão visual baseado na referência em vídeo enviada, com critérios de identidade, apresentação de produto, catálogo, motion e mobile.
 - `PREMIUM_STANDARD.md`: briefing-mestre obrigatório para todos os 100 agentes, com direção criativa, UI, UX, motion, engenharia, SEO e QA.
 - `AGENCY_PLAYBOOK.md`: governança da agência e matriz de competências.
 - `MASTER_OPERATIONS_MANUAL.md`: manual operacional, motion, fluxo em 12 etapas, papéis #99/#100 e limites do modo offline.
