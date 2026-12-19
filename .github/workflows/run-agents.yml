@@ -1,0 +1,48 @@
+name: Executar equipe de agentes de IA
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_brief:
+        description: "Briefing completo do site/projeto (objetivo, público, páginas, funções e referências)"
+        required: true
+        type: string
+      agent_ids:
+        description: "IDs dos especialistas separados por vírgula. O agente 100 (Diretor-geral) sempre revisa."
+        required: true
+        default: "1,16,26,36,51,61,69,76,83,91"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-team-run
+  cancel-in-progress: false
+
+jobs:
+  run-specialists:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Executar especialistas e revisão do Diretor-geral
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          PROJECT_BRIEF: ${{ inputs.project_brief }}
+          AGENT_IDS: ${{ inputs.agent_ids }}
+        run: python agent_runtime.py
+      - name: Disponibilizar relatórios
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios-central-100-agentes
+          path: agent-reports/
+          if-no-files-found: warn
+          retention-days: 14
