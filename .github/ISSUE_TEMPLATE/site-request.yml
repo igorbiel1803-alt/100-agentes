@@ -1,0 +1,100 @@
+name: Solicitar criação de site
+description: Envie o briefing para a Central executar a criação e a revisão técnica.
+title: "[SITE] Novo projeto"
+labels:
+  - site-request
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Solicitação de novo site
+        Preencha os dados que já conhece. Não invente informações: campos desconhecidos podem ficar vazios.
+  - type: input
+    id: business
+    attributes:
+      label: Nome do negócio
+      placeholder: Nome oficial da empresa
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Ramo de atividade
+      placeholder: Ex.: hamburgueria, salão, clínica
+    validations:
+      required: true
+  - type: input
+    id: city
+    attributes:
+      label: Cidade/região
+      placeholder: Cidade e estado
+    validations:
+      required: false
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição do negócio
+      description: Conte o que oferece e o que torna o negócio diferente. Só inclua fatos confirmados.
+      placeholder: Descrição...
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objetivo principal do site
+      placeholder: Ex.: receber pedidos pelo WhatsApp, apresentar serviços, agendamentos...
+    validations:
+      required: true
+  - type: textarea
+    id: audience
+    attributes:
+      label: Público-alvo
+      placeholder: Quem o site precisa atender?
+    validations:
+      required: false
+  - type: textarea
+    id: offers
+    attributes:
+      label: Produtos e serviços
+      description: Um item por linha, com preços apenas se forem oficiais.
+      placeholder: |
+        - Produto ou serviço 1
+        - Produto ou serviço 2
+    validations:
+      required: false
+  - type: input
+    id: whatsapp
+    attributes:
+      label: WhatsApp oficial
+      placeholder: +55...
+    validations:
+      required: false
+  - type: input
+    id: instagram
+    attributes:
+      label: Instagram oficial
+      placeholder: @perfil
+    validations:
+      required: false
+  - type: input
+    id: address
+    attributes:
+      label: Endereço oficial
+      placeholder: Rua, número, bairro, cidade
+    validations:
+      required: false
+  - type: input
+    id: hours
+    attributes:
+      label: Horários de funcionamento
+      placeholder: Dias e horários
+    validations:
+      required: false
+  - type: textarea
+    id: references
+    attributes:
+      label: Referências, páginas e funcionalidades desejadas
+      description: Cole links públicos ou descreva o estilo e as funções que espera.
+      placeholder: Links, referências e observações...
+    validations:
+      required: false
