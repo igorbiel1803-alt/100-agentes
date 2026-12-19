@@ -146,9 +146,9 @@ def extract_proposed_patches(results, reports_dir):
             patch = report[start + len(marker):end].strip()
             cursor = end + 3
             if patch.startswith(("diff --git ", "--- a/")) and "+++ b/" in patch:
-                patches.append(f"# Proposta do agente #{item['id']} — {item['name']}\\n{patch}\\n")
+                patches.append(patch.rstrip() + "\n")
     if patches:
-        (reports_dir / "proposed-changes.patch").write_text("\\n".join(patches), encoding="utf-8")
+        (reports_dir / "proposed-changes.patch").write_text("\n".join(patches), encoding="utf-8")
 
 def save_report(path, title, content):
     path.write_text(f"# {title}\n\n{content.strip()}\n", encoding="utf-8")
