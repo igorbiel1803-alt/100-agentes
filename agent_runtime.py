@@ -1,6 +1,5 @@
 import json
 import os
-import re
 import sys
 import time
 import urllib.error
@@ -13,6 +12,7 @@ MODEL = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
 API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
 BRIEF = os.getenv("PROJECT_BRIEF", "").strip()
 RAW_IDS = os.getenv("AGENT_IDS", "1,16,26,36,51,61,69,76,83,91").strip()
+MAX_REVISION_ROUNDS = 2
 
 
 def fail(message):
@@ -52,6 +52,10 @@ def call_model(system_prompt, user_prompt):
     return choices[0].get("message", {}).get("content", "").strip()
 
 
+def save_report(path, title, content):
+    path.write_text(f"# {title}\n\n{content.strip()}\n", encoding="utf-8")
+
+
 def main():
     if not API_KEY:
         fail("configure OPENAI_API_KEY em Settings > Secrets and variables > Actions. A chave nunca deve entrar no código.")
@@ -59,8 +63,9 @@ def main():
         fail("informe um briefing em PROJECT_BRIEF.")
     try:
         catalog = json.loads((ROOT / "agents.json").read_text(encoding="utf-8"))
+        premium_standard = (ROOT / "PREMIUM_STANDARD.md").read_text(encoding="utf-8")
     except Exception as exc:
-        fail(f"não foi possível ler agents.json: {exc}")
+        fail(f"não foi possível ler catálogo ou padrão premium: {exc}")
 
     by_id = {int(agent["id"]): agent for agent in catalog}
     try:
@@ -76,57 +81,109 @@ def main():
     director = by_id.get(100)
     if not director:
         fail("agente #100 (Diretor-geral) não encontrado.")
+
     reports_dir = ROOT / "agent-reports"
     reports_dir.mkdir(exist_ok=True)
     results = []
-
     print(f"Executando {len(selected)} especialistas e o Diretor-geral. Modelo: {MODEL}")
+
     for agent_id in selected:
         agent = by_id[agent_id]
         print(f"Executando agente #{agent_id}: {agent['name']}")
         user_prompt = (
-            f"BRIEFING DO PROJETO\n{BRIEF}\n\n"
-            "Execute sua especialidade sobre este briefing. Seja específico ao negócio e às páginas/funcionalidades solicitadas. "
-            "Quando faltar informação, registre perguntas e hipóteses sem inventar fatos. "
-            "Entregue recomendações implementáveis, exemplos concretos, critérios de aceite e testes. "
-            "Se produzir código, indique o caminho do arquivo e forneça conteúdo completo, não trechos soltos. "
-            "Não afirme que alterou repositórios, publicou páginas ou executou testes externos."
+            "PADRÃO MESTRE OBRIGATÓRIO — APLIQUE TODAS AS REGRAS RELEVANTES:\n"
+            f"{premium_standard}\n\n"
+            f"BRIEFING DESTE PROJETO:\n{BRIEF}\n\n"
+            "Execute sua especialidade exclusivamente, com profundidade e decisões específicas para este negócio. "
+            "Não resuma o padrão mestre: aplique-o. Se faltar informação essencial, formule no máximo três perguntas objetivas "
+            "ou marque a pendência sem inventar. Antes de encerrar, faça uma autoverificação contra os critérios da sua função. "
+            "Entregue diagnóstico, decisões justificadas, entregáveis completos, riscos, dependências, critérios de aceite, "
+            "testes necessários e status PASSOU/FALHOU/NÃO TESTADO/BLOQUEADO. Não afirme que alterou repositórios, "
+            "publicou páginas ou executou testes externos."
         )
         content = call_model(agent["system_prompt"], user_prompt)
-        report = f"# Agente #{agent_id:03d} — {agent['name']}\n\n**Departamento:** {agent['department']}\n\n{content}\n"
-        (reports_dir / f"agent-{agent_id:03d}.md").write_text(report, encoding="utf-8")
-        results.append({"id": agent_id, "name": agent["name"], "department": agent["department"], "report": content})
-        time.sleep(0.5)
-
-    review_prompt = (
-        f"BRIEFING ORIGINAL\n{BRIEF}\n\n"
-        "RELATÓRIOS DOS ESPECIALISTAS\n"
-        + "\n\n".join(
-            f"AGENTE #{item['id']} — {item['name']} ({item['department']})\n{item['report']}"
-            for item in results
+        save_report(
+            reports_dir / f"agent-{agent_id:03d}.md",
+            f"Agente #{agent_id:03d} — {agent['name']} ({agent['department']})",
+            content,
         )
-        + "\n\nComo Diretor-geral, consolide as entregas. Identifique contradições, lacunas, riscos, "
-          "dependências e itens que precisam de correção. Não declare testes executados sem evidência. "
-          "Crie uma matriz de tarefas com responsável (ID), entregável, dependência, critério de aceite e teste. "
-          "Finalize com decisão: APROVADO PARA PRÓXIMA ETAPA ou BLOQUEADO, justificando objetivamente. "
-          "A aprovação deste relatório não significa que o site foi implementado, testado em navegador ou publicado."
-    )
-    print("Executando revisão independente do Diretor-geral #100")
-    final_review = call_model(director["system_prompt"], review_prompt)
+        results.append({"id": agent_id, "name": agent["name"], "department": agent["department"], "report": content})
+        time.sleep(0.4)
+
+    def director_review(revision_label):
+        review_prompt = (
+            "PADRÃO MESTRE OBRIGATÓRIO:\n" + premium_standard + "\n\n"
+            f"BRIEFING ORIGINAL:\n{BRIEF}\n\n"
+            f"RELATÓRIOS DOS ESPECIALISTAS ({revision_label}):\n"
+            + "\n\n".join(
+                f"AGENTE #{item['id']} — {item['name']} ({item['department']})\n{item['report']}"
+                for item in results
+            )
+            + "\n\nAtue como Diretor-geral #100. Faça auditoria exigente e específica. "
+              "Aponte cada generalidade, contradição, requisito ausente, risco, hipótese não confirmada e falha de critério. "
+              "Para cada correção, identifique agente responsável, trecho/entregável, mudança exata e como validar. "
+              "Se não houver evidência de teste, marque NÃO TESTADO; não presuma aprovação. "
+              "Finalize com APROVADO PARA PRÓXIMA ETAPA ou BLOQUEADO. "
+              "Não confunda análise de IA com site implementado, teste real de navegador ou publicação."
+        )
+        return call_model(director["system_prompt"], review_prompt)
+
+    print("Auditoria inicial do Diretor-geral #100")
+    review = director_review("revisão inicial")
+    save_report(reports_dir / "director-general-review-initial.md", "Auditoria inicial do Diretor-geral #100", review)
+
+    for round_number in range(1, MAX_REVISION_ROUNDS + 1):
+        print(f"Rodada de correção especializada {round_number}/{MAX_REVISION_ROUNDS}")
+        changed = False
+        for item in results:
+            agent = by_id[item["id"]]
+            correction_prompt = (
+                "PADRÃO MESTRE OBRIGATÓRIO:\n" + premium_standard + "\n\n"
+                f"BRIEFING ORIGINAL:\n{BRIEF}\n\n"
+                f"SUA ENTREGA ATUAL:\n{item['report']}\n\n"
+                f"AUDITORIA DO DIRETOR-GERAL #100:\n{review}\n\n"
+                "Revise sua entrega. Corrija os problemas que pertencem à sua especialidade, complete omissões e elimine "
+                "recomendações genéricas. Preserve decisões corretas e explique as mudanças. Se uma crítica não for aplicável "
+                "ao seu escopo, justifique objetivamente. Não alegue execução externa ou testes não realizados. "
+                "Termine com lista de correções feitas, itens ainda pendentes e status de cada critério."
+            )
+            revised = call_model(agent["system_prompt"], correction_prompt)
+            if revised.strip() != item["report"].strip():
+                changed = True
+            item["report"] = revised
+            save_report(
+                reports_dir / f"agent-{item['id']:03d}.md",
+                f"Agente #{item['id']:03d} — {item['name']} (revisão {round_number})",
+                revised,
+            )
+            time.sleep(0.3)
+        review = director_review(f"após rodada de correção {round_number}")
+        save_report(
+            reports_dir / f"director-general-review-round-{round_number}.md",
+            f"Auditoria do Diretor-geral #100 — rodada {round_number}",
+            review,
+        )
+        if not changed:
+            print("Nenhuma alteração textual adicional detectada; mantendo status conforme auditoria.")
+
     (reports_dir / "director-general-review.md").write_text(
-        "# Revisão do Diretor-geral #100\n\n" + final_review + "\n", encoding="utf-8"
+        "# Decisão final do Diretor-geral #100\n\n" + review.strip() + "\n",
+        encoding="utf-8",
     )
     summary = {
         "model": MODEL,
         "selected_agents": selected,
         "director_general": 100,
         "specialist_count": len(results),
-        "status": "reports_generated",
-        "note": "Relatórios de IA gerados. Implementação, testes reais e publicação exigem execução técnica separada.",
+        "revision_rounds": MAX_REVISION_ROUNDS,
+        "status": "reports_generated_reviewed",
+        "note": "Relatórios de IA revisados em até duas rodadas. Aprovação documental não comprova implementação, testes reais ou publicação.",
     }
-    (reports_dir / "run-summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Concluído: {len(results)} relatórios especializados e 1 revisão do Diretor-geral.")
-    print("Os arquivos estão em agent-reports/ e serão enviados como artefato do GitHub Actions.")
+    (reports_dir / "run-summary.json").write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    print(f"Concluído: {len(results)} especialistas, até {MAX_REVISION_ROUNDS} rodadas de revisão e auditoria final.")
+    print("Relatórios disponíveis como artefato do GitHub Actions.")
 
 
 if __name__ == "__main__":
