@@ -32,15 +32,15 @@ name = field("nome do negócio", "nome da empresa", "nome da marca", "marca", "e
 if not name:
     name = next((line.strip() for line in BRIEF.splitlines() if line.strip()), "Projeto")
 name = name[:90]
-business_type = field("ramo", "ramo de atividade", "segmento", "tipo de negócio")
-city = field("cidade", "cidade/região", "região", "localização")
-objective = field("objetivo principal", "objetivo", "meta do site")
+business_type = field("ramo de atividade", "ramo", "segmento", "tipo de negócio")
+city = field("cidade/região", "cidade", "região", "localização")
+objective = field("objetivo principal do site", "objetivo principal", "objetivo", "meta do site")
 audience = field("público-alvo", "publico-alvo", "público", "audiencia")
-whatsapp_raw = field("whatsapp", "telefone", "contato")
-instagram_raw = field("instagram", "instagram da empresa")
-address = field("endereço", "endereco", "localização", "localizacao")
-hours = field("horários", "horarios", "horário de funcionamento", "horario de funcionamento")
-description = field("descrição", "descricao", "sobre", "apresentação", "apresentacao")
+whatsapp_raw = field("whatsapp oficial", "whatsapp", "telefone", "contato")
+instagram_raw = field("instagram oficial", "instagram", "instagram da empresa")
+address = field("endereço oficial", "endereço", "endereco", "localização", "localizacao")
+hours = field("horários de funcionamento", "horários", "horarios", "horário de funcionamento", "horario de funcionamento")
+description = field("descrição do negócio", "descrição", "descricao", "sobre", "apresentação", "apresentacao")
 if not description:
     description = ("Site oficial" + (f" de {business_type.lower()}" if business_type else "") +
                    (f" em {city}" if city else "") + ".")
