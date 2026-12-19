@@ -129,6 +129,27 @@ def build_repository_context():
     return "\n".join(parts) if parts else "Nenhum arquivo-fonte elegível foi encontrado."
 
 
+def extract_proposed_patches(results, reports_dir):
+    """Collect only explicit unified diffs; never infer edits from prose."""
+    patches = []
+    for item in results:
+        report = item["report"]
+        marker = "```diff"
+        cursor = 0
+        while True:
+            start = report.find(marker, cursor)
+            if start < 0:
+                break
+            end = report.find('```', start + len(marker))
+            if end < 0:
+                break
+            patch = report[start + len(marker):end].strip()
+            cursor = end + 3
+            if patch.startswith(("diff --git ", "--- a/")) and "+++ b/" in patch:
+                patches.append(f"# Proposta do agente #{item['id']} — {item['name']}\\n{patch}\\n")
+    if patches:
+        (reports_dir / "proposed-changes.patch").write_text("\\n".join(patches), encoding="utf-8")
+
 def save_report(path, title, content):
     path.write_text(f"# {title}\n\n{content.strip()}\n", encoding="utf-8")
 
@@ -181,7 +202,7 @@ def main():
             "CORREÇÃO IMEDIATA: se identificar defeito ou contradição, descreva causa, impacto e correção exata; aplique apenas se tiver acesso autorizado, depois repita o teste e a regressão. Se não puder alterar arquivos, forneça patch/instrução exata e marque pendente. "
             "Não resuma o padrão mestre: aplique-o. Se faltar informação essencial, formule no máximo três perguntas objetivas "
             "ou marque a pendência sem inventar. Antes de encerrar, faça uma autoverificação contra os critérios da sua função. "
-            "Entregue diagnóstico, decisões justificadas, entregáveis completos, riscos, dependências, critérios de aceite, "
+            "Entregue diagnóstico, decisões justificadas, entregáveis completos, riscos, dependências e critérios de aceite. Para mudanças de código, inclua bloco ```diff com unified diff aplicável e caminhos relativos reais; não use placeholders nem inclua segredos/binários. Se não houver mudança segura, não gere patch. "
             "testes necessários e status PASSOU/FALHOU/NÃO TESTADO/BLOQUEADO. Não afirme que alterou repositórios, "
             "publicou páginas ou executou testes externos."
         )
@@ -253,6 +274,7 @@ def main():
         if not changed:
             print("Nenhuma alteração textual adicional detectada; mantendo status conforme auditoria.")
 
+    extract_proposed_patches(results, reports_dir)
     (reports_dir / "director-general-review.md").write_text(
         "# Decisão final do Diretor-geral #100\n\n" + review.strip() + "\n",
         encoding="utf-8",
