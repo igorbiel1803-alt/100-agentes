@@ -1,6 +1,6 @@
 # Integração executável — Central de 100 Agentes
 
-## O que foi integrado
+## Padrão ultra premium obrigatório\nO arquivo `PREMIUM_STANDARD.md` é o briefing-mestre da equipe. O runtime o injeta em cada chamada dos especialistas e do Diretor-geral, cobrindo direção criativa, identidade visual, UI/UX, responsividade, motion, conversão, copywriting, engenharia, SEO, acessibilidade, desempenho e QA. Depois da auditoria inicial, os especialistas recebem as críticas e podem revisar suas entregas em até duas rodadas; o Diretor-geral realiza uma auditoria final.\n\n## O que foi integrado
 
 - Cada perfil em `agents.json` agora possui instrução operacional e prompt de sistema específicos para sua função.
 - `agent_runtime.py` carrega o catálogo, executa os especialistas selecionados por meio de um provedor compatível com a API Chat Completions e envia os resultados ao Diretor-geral (#100) para revisão.
@@ -18,13 +18,13 @@ A conexão não pode funcionar sem uma credencial válida do provedor. Um respon
 5. Informar o briefing e os IDs dos especialistas separados por vírgula. O agente #100 é incluído automaticamente.
 6. Baixar o artefato `relatorios-central-100-agentes` ao terminar.
 
-A chamada à API pode gerar custos conforme o provedor, modelo e quantidade de agentes. A execução é manual e não é disparada automaticamente por visitas ao site.
+A chamada à API pode gerar custos conforme o provedor, modelo e quantidade de agentes. A execução é manual e não é disparada automaticamente por visitas ao site. O padrão seleciona dez especialistas líderes por padrão; é possível informar outros IDs de 1 a 99. Selecionar mais agentes aumenta tempo e custo de API.
 
 ## Como selecionar agentes
 
 O padrão seleciona os líderes de especialidades para uma primeira análise: `1,16,26,36,51,61,69,76,83,91`. Para selecionar outros perfis, informe seus IDs. Não inclua o ID 100: ele sempre atua como revisor final.
 
-## Limites explícitos
+## Limites explícitos\nO padrão de excelência é uma meta rigorosa, não uma garantia literal de ausência de falhas nem de que o site tenha preço de mercado de R$ 1 milhão. O status de cada critério precisa ser sustentado por evidência.
 
 Esta integração executa agentes de IA e produz relatórios especializados. Ela **não** concede acesso automático para modificar o site do cliente, não publica código, não testa um navegador real e não cria credenciais. Essas etapas exigem uma etapa técnica separada, permissões explícitas e testes independentes.
 
