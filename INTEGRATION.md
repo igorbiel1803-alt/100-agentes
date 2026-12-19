@@ -10,6 +10,12 @@ O responsável pelo repositório pode definir a variável `OPENAI_RESEARCH_MODEL
 
 O padrão mestre exige pesquisa web por especialidade, registro de URLs, data de consulta e achados verificáveis. A pesquisa é executada pela ferramenta web_search da Responses API nas análises iniciais, não por uma janela visual do Google Chrome. Também exige propostas originais, análise de referências e correção imediata de defeitos confirmados, seguida de repetição do teste e regressão. Se a ferramenta falhar ou o modelo não tiver acesso, a execução deve falhar explicitamente, sem alegar pesquisa inexistente.
 
+## Repositório conectado para análise
+
+O runtime é executado dentro do checkout do próprio repositório `igorbiel1803-alt/100-agentes`. Antes das análises, ele cria um snapshot limitado e somente de leitura dos arquivos de projeto elegíveis (Markdown, Python, JSON, YAML, HTML, CSS, JavaScript, TypeScript e TOML) e o inclui no contexto dos especialistas e das revisões do Diretor-geral. Diretórios de dependências, build, relatórios e metadados Git são excluídos; arquivos de ambiente e credenciais são ignorados. O limite padrão é 90.000 caracteres e pode ser ajustado por `REPOSITORY_CONTEXT_MAX_CHARS`.
+
+**Limite de segurança atual:** essa conexão permite que a equipe inspecione o código real deste repositório e recomende correções específicas. Ela ainda não concede escrita automática, criação de branches, abertura de pull requests nem publicação. Nenhum arquivo do projeto é alterado pelos agentes nesta etapa. As alterações feitas pelo mantenedor no repositório continuam sendo commits separados e auditáveis.
+
 ## O que foi integrado
 
 - Cada perfil em `agents.json` agora possui instrução operacional e prompt de sistema específicos para sua função.
