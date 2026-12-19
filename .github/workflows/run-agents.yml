@@ -49,7 +49,7 @@ jobs:
           python-version: "3.12"
       - name: Validar código e catálogo
         run: |
-          python -m py_compile agent_runtime.py offline_site_builder.py scripts/validate_generated_site.py
+          python -m py_compile agent_runtime.py offline_site_builder.py scripts/validate_generated_site.py scripts/run_specialist_workers.py
           python -c "import json; a=json.load(open('agents.json', encoding='utf-8')); assert len(a)==100, f'Esperados 100 agentes, encontrados {len(a)}'; ids=[x['id'] for x in a]; assert len(set(ids))==100, 'IDs duplicados'; assert 100 in ids, 'Diretor-geral #100 ausente'; assert all(x.get('system_prompt') and x.get('operating_instruction') for x in a), 'Agente sem instruções'"
       - name: Salvar briefing para as etapas especializadas
         env:
