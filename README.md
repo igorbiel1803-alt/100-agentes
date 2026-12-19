@@ -1,13 +1,17 @@
 # Central de 100 Agentes — Criação Profissional de Sites
 
-Catálogo de 100 perfis especializados, distribuídos em dez departamentos e um diretor-geral. **Os perfis cadastrados não são 100 agentes autônomos em execução.** A automação real exige integração com modelos/serviços, orquestração, credenciais seguras e limites de uso.
+Catálogo de 100 funções especializadas, com responsabilidades individuais, entregáveis e critérios de qualidade. A equipe está organizada para projetar, desenvolver, animar, testar e preparar sites profissionais.
 
-## Arquivos
-- `index.html`: painel para consultar e filtrar agentes.
-- `agents.json`: catálogo estruturado com missões, responsabilidades e critérios.
+> **Transparência:** os perfis e padrões operacionais estão definidos no repositório, mas ainda não são 100 IAs autônomas executando tarefas. Para isso, será necessário conectar um provedor de modelos, um orquestrador, credenciais seguras e ferramentas de execução.
+
+## Arquivos principais
+- `index.html`: painel responsivo para consultar e filtrar os agentes.
+- `agents.json`: catálogo de 100 perfis com missões, responsabilidades, entregáveis e critérios próprios.
+- `OPERATING_STANDARD.md`: padrão profissional de qualidade, segurança e correção de defeitos.
+- `WORKFLOW.md`: fluxo de trabalho do briefing até a publicação e pós-lançamento.
 - `CURRICULUM.md`: trilhas de estudo e fontes técnicas.
 
-## Departamentos
+## Equipe
 - Design profissional: 15
 - UI/UX: 10
 - Layout: 10
@@ -20,9 +24,13 @@ Catálogo de 100 perfis especializados, distribuídos em dez departamentos e um 
 - Testes e publicação: 9
 - Comando geral: 1 diretor-geral
 
-Total: 100 agentes.
+**Total: 100 agentes.** O diretor-geral coordena os outros 99.
 
-## Uso
-Abra `index.html` por um servidor local ou publique com GitHub Pages. O painel é estático; não possui login, backend nem execução autônoma.
+## Padrão de qualidade
+O processo exige requisitos claros, revisão por especialidade, testes funcionais e responsivos, acessibilidade, segurança, desempenho, evidências e regressão após correções. Nenhum sistema pode prometer ausência absoluta de erros; defeitos confirmados devem ser reproduzidos, corrigidos e testados novamente. Consulte [OPERATING_STANDARD.md](OPERATING_STANDARD.md).
 
-Consulte [CURRICULUM.md](CURRICULUM.md) para a trilha de formação.
+## Publicação
+O workflow de GitHub Pages está configurado em `.github/workflows/pages.yml` para publicar após push na branch `main`, desde que GitHub Pages esteja habilitado e autorizado nas configurações do repositório. A publicação só deve ser considerada concluída após a execução do workflow e verificação da URL pública.
+
+## Integração de IA
+A definição dos papéis não equivale à execução autônoma. A próxima etapa técnica é configurar um serviço de orquestração, selecionar o provedor de IA, armazenar as chaves em secrets do servidor, definir permissões e conectar ferramentas de forma controlada. Não coloque credenciais no código-fonte nem no navegador.
