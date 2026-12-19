@@ -83,6 +83,10 @@ Usar somente: PASSOU, FALHOU, NÃO TESTADO, BLOQUEADO e NÃO APLICÁVEL. Todo PA
 
 O pipeline offline atual executa verificações determinísticas sobre artefatos e briefing. Os relatórios por agente são unidades de trabalho automatizadas, não 99 modelos de IA independentes. O modo offline não comprova pesquisa externa, julgamento visual humano, leitor de tela, dispositivos físicos, APIs, autenticação, pagamentos ou funcionamento de backend. Itens sem ferramenta de teste devem permanecer NÃO TESTADO.
 
+## Volume 6 — padrão “Site do Vídeo”
+
+Aplicar também `VOLUME_6_SITE_DO_VIDEO.md`: dez ingredientes de qualidade, Grupo K (K1–K10), receita técnica do hero, diretrizes de seções, adaptação por ramo, plano para ausência de fotos e checklist de aceitação. O catálogo atual mantém #100 como Diretor-geral e #1 como Diretor de arte; não renumerar os perfis. O Grupo K é uma camada de especialidades documentadas, não evidência de dez modelos autônomos executados.
+
 ## Entrega ao solicitante
 
 Fornecer URL de prévia pública quando publicada; relatório de QA; limitações e pendências; instruções para editar conteúdo e publicar; e próximos passos priorizados. Não chamar prévia de produção final sem domínio, integrações, conteúdo e aceite verificados.

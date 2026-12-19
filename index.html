@@ -54,37 +54,38 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding-top:20px;color:v
 <div class="section-head"><div><h2>Equipe e responsabilidades</h2><p>Pesquise por função, especialidade ou departamento. Abra cada perfil para ver suas entregas.</p></div></div>
 <div class="toolbar"><input id="search" type="search" placeholder="Buscar agente, função ou competência..." aria-label="Buscar agente"><select id="department" aria-label="Filtrar departamento"><option value="">Todos os departamentos</option></select></div>
 <section id="grid" class="grid" aria-live="polite" aria-label="Lista de agentes"></section>
-<section class="command-center" id="command-center" aria-label="Terminal de comando da equipe">
+<section class="command-center" id="command-center" aria-label="Central de comando da equipe">
   <div class="command-head">
-    <div><div class="command-brand"><span class="command-led"></span>Central de comando // 100 agentes</div><div class="command-state" id="command-state">SISTEMA EM ESPERA — AGUARDANDO COMANDO</div></div>
-    <div class="command-state">SECURE SESSION • PT-BR</div>
+    <div><div class="command-brand"><span class="command-led"></span>Central de comando // 100 agentes</div><div class="command-state" id="command-state">AGUARDANDO BRIEFING</div></div>
+    <div class="command-state">ENVIO SEGURO • PT-BR</div>
   </div>
   <div class="command-body">
     <div>
-      <div class="command-chat" id="command-chat" role="log" aria-live="polite">
-        <p class="command-line"><span class="tag">[SISTEMA]</span> Terminal pronto. Digite <b>/iniciar</b> para convocar os 100 agentes.</p>
-        <p class="command-line"><span class="tag">[ASSISTENTE]</span> Olá, bom dia, senhor. O que precisamos fazer hoje?</p>
+      <label for="project-brief" class="command-line"><span class="tag">[DIRETOR-GERAL #100]</span> Descreva em uma única mensagem o site que deseja criar. Inclua nome do negócio, objetivo, estilo, páginas, funcionalidades e dados oficiais disponíveis.</label>
+      <textarea id="project-brief" class="command-input" rows="8" maxlength="8000" placeholder="Ex.: Crie um site profissional para..."></textarea>
+      <div class="command-small" id="brief-counter">0 / 8.000 caracteres (mínimo 30)</div>
+      <div id="turnstile-container" style="margin:16px 0"></div>
+      <div class="command-actions">
+        <button type="button" id="command-submit" disabled>INICIAR EQUIPE E CRIAR SITE ↗</button>
       </div>
-      <form class="command-controls" id="command-form">
-        <input class="command-input" id="command-input" autocomplete="off" placeholder="Digite: iniciar todas" aria-label="Comando ou resposta">
-        <button class="command-send" type="submit">ENVIAR ↵</button>
-      </form>
-      <div class="command-actions"><button type="button" id="command-skip" disabled>PULAR PERGUNTA</button><button type="button" id="command-reset">REINICIAR BRIEFING</button><button type="button" class="command-copy" id="command-copy" disabled>COPIAR BRIEFING FINAL</button><button type="button" class="command-copy" id="command-submit-github" disabled>ENVIAR PROJETO PARA EXECUÇÃO ↗</button></div>
+      <div class="command-chat" id="command-chat" role="status" aria-live="polite" style="min-height:72px;margin-top:16px">
+        <p class="command-line"><span class="tag">[SISTEMA]</span> Aguardando briefing e validação de segurança.</p>
+      </div>
     </div>
     <aside class="command-side">
       <h3>STATUS DA OPERAÇÃO</h3>
       <div class="command-count" id="command-count">000 / 100</div>
       <div class="command-meter"><span id="command-progress"></span></div>
-      <div class="command-small" id="command-progress-label">Aguardando comando inicial.</div>
+      <div class="command-small" id="command-progress-label">Aguardando envio.</div>
       <div style="height:16px"></div>
-      <h3>EQUIPE CONVOCADA</h3>
-      <div class="command-small">99 especialistas por função<br>01 Diretor-geral #100<br><br>Questionário individual por especialidade. Respostas ficam nesta sessão do navegador até copiar o briefing.</div>
+      <h3>EQUIPE</h3>
+      <div class="command-small">99 especialistas por função<br>01 Diretor-geral #100<br><br>O envio solicita o workflow GitHub Actions em modo offline. Os relatórios são automatizados por regras; não são 100 agentes de IA autônomos.</div>
     </aside>
   </div>
 </section>
 
 <div class="notice"><b>Operação da equipe:</b> os 100 perfis possuem instruções especializadas e padrão mestre compartilhado. O comando /iniciar organiza o briefing. Ao enviar o projeto, o GitHub Actions inicia a execução automática do fluxo offline: geração do site, QA estático, 99 relatórios especializados por regras verificáveis e consolidação do Diretor-geral. Isso não equivale a 100 chamadas de IA; revisão humana e testes de navegador permanecem necessários. Para ativar chamadas reais, um responsável autorizado precisa configurar a credencial privada do provedor conforme <a href="INTEGRATION.md">o guia de integração</a>. Os relatórios são entregues como artefato; implementação, testes reais e publicação continuam sujeitos a validação técnica.</div>
-<footer><span>Central de 100 Agentes • Estúdio Digital</span><span><a href="AGENCY_PLAYBOOK.md">Padrão da agência</a> · <a href="CURRICULUM.md">Trilha técnica</a> · <a href="https://github.com/igorbiel1803-alt/100-agentes">Código-fonte no GitHub</a></span></footer>
+<footer><span>Central de 100 Agentes • Estúdio Digital</span><span><a href="AGENCY_PLAYBOOK.md">Padrão da agência</a> · <a href="CURRICULUM.md">Trilha técnica</a> · <a href="https://github.com/igorbiel1803-alt/100-agentes">Código-fonte no GitHub</a></span><a href="VOLUME_6_SITE_DO_VIDEO.md">Volume 6 — Padrão Site do Vídeo</a></footer>
 </main>
 <script>
 const grid=document.querySelector('#grid'),search=document.querySelector('#search'),filter=document.querySelector('#department');
@@ -106,22 +107,60 @@ list(det,'Responsabilidades',a.responsibilities);list(det,'Entregáveis',a.deliv
 }
 search.addEventListener('input',render);filter.addEventListener('change',render);render();
 
-/* Fluxo de briefing conversacional da equipe */
-const chat=document.querySelector('#command-chat'),form=document.querySelector('#command-form'),input=document.querySelector('#command-input');
-const state=document.querySelector('#command-state'),count=document.querySelector('#command-count'),bar=document.querySelector('#command-progress'),progressLabel=document.querySelector('#command-progress-label');
-const skip=document.querySelector('#command-skip'),reset=document.querySelector('#command-reset'),copy=document.querySelector('#command-copy'),submitGithub=document.querySelector('#command-submit-github');
-let mode='idle',projectDescription='',questionIndex=-1,questionAgents=[],answers=[],finalBrief='';
-function log(prefix,message,kind=''){const p=el('p','command-line');const tag=el('span','tag',prefix);p.append(tag,document.createTextNode(' '+message));if(kind==='question')p.classList.add('question');chat.append(p);chat.scrollTop=chat.scrollHeight}
-function updateProgress(done,total,label){count.textContent=String(done).padStart(3,'0')+' / '+String(total).padStart(3,'0');bar.style.width=(total?done/total*100:0)+'%';progressLabel.textContent=label}
-function makeQuestion(agent){const duty=(agent.operating_instruction||'').split(/[.!?]\\s/)[0]||agent.mission;return 'Agente #'+String(agent.id).padStart(3,'0')+' — '+agent.name+' ('+agent.department+'). Considerando sua tarefa específica — '+duty+' — que informação, referência, regra ou decisão concreta você precisa receber para executar essa função neste site? Se possível, dê exemplos.'}
-function askCurrent(){if(questionIndex>=questionAgents.length){finishBrief();return}const a=questionAgents[questionIndex];state.textContent='ENTREVISTA ESPECIALIZADA // AGENTE '+String(a.id).padStart(3,'0');log('[AGENTE #'+a.id+']',makeQuestion(a),'question');updateProgress(questionIndex+1,100,'Entrevistando especialistas — '+(questionIndex+1)+' de 99.');skip.disabled=false}
-function startAll(){mode='description';questionAgents=agents.filter(a=>a.id!==100).sort((a,b)=>a.id-b.id);answers=[];questionIndex=-1;projectDescription='';finalBrief='';copy.disabled=true;submitGithub.disabled=true;skip.disabled=true;log('[COMANDO]','/INICIAR reconhecido. Os 100 perfis foram carregados do catálogo.');agents.slice().sort((a,b)=>a.id-b.id).forEach(a=>log('[PERFIL #'+String(a.id).padStart(3,'0')+']','Disponível: '+a.name+' — '+a.department+'.'));log('[DIRETOR-GERAL #100]','Os 99 perfis especialistas estão organizados. Envie o projeto para executar as verificações especializadas e gerar os relatórios.');state.textContent='100 PERFIS CARREGADOS // AGUARDANDO BRIEFING';updateProgress(100,100,'100 perfis carregados; a execução especializada começa após o envio do projeto.')}
-function nextQuestion(){mode='questions';questionIndex++;askCurrent()}
-function finishBrief(){mode='done';state.textContent='BRIEFING CONSOLIDADO // PRONTO PARA ENVIO';const qa=answers.map(x=>'AGENTE #'+x.id+' — '+x.name+'\nPergunta: '+x.question+'\nResposta: '+(x.answer||'[Não informado — validar com o agente]')).join('\n\n');finalBrief='PROJETO DE SITE — BRIEFING DO CLIENTE\n\nDESCRIÇÃO INICIAL:\n'+projectDescription+'\n\nEQUIPE CONVOCADA — 99 ESPECIALISTAS + DIRETOR-GERAL #100:\n'+questionAgents.map(a=>'#'+a.id+' '+a.name).join('\n')+'\n\nRESPOSTAS ADICIONAIS:\n'+qa+'\n\nPADRÃO OBRIGATÓRIO: aplicar PREMIUM_STANDARD.md. Incluir os IDs 1 a 99 e o Diretor-geral #100. Não inventar dados. Corrigir falhas antes de avançar. Relatar evidências e marcar itens não testados.\n\nAGENT_IDS: '+questionAgents.map(a=>a.id).join(',');log('[DIRETOR-GERAL #100]','Briefing consolidado. Os 99 especialistas e o Diretor-geral #100 estão incluídos. Copie e envie pelo workflow do GitHub Actions.');log('[SISTEMA]','As saudações são uma representação local dos perfis; para chamar os modelos de IA de verdade, ainda é necessário executar o workflow com a chave privada do provedor configurada.');updateProgress(100,100,'99 especialistas listados; Diretor-geral incluído. Envio real depende do workflow.');copy.disabled=false;submitGithub.disabled=false;skip.disabled=true}
-form.addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;log('[VOCÊ]',value);input.value='';if(mode==='idle'){if(/(?:\/iniciar|iniciar todas)/i.test(value)){startAll()}else{log('[SISTEMA]','Para convocar a equipe, digite /iniciar.')}}else if(mode==='description'){projectDescription=value;log('[SISTEMA]','Briefing recebido. Consolidando as instruções para os 99 especialistas e o Diretor-geral.');finishBrief()}else if(mode==='questions'){const a=questionAgents[questionIndex];answers.push({id:a.id,name:a.name,question:makeQuestion(a),answer:value});nextQuestion()}else if(mode==='done'){log('[SISTEMA]','Briefing final já foi consolidado. Use COPIAR BRIEFING FINAL ou reinicie para outro projeto.')}}); 
-skip.addEventListener('click',()=>{if(mode!=='questions')return;const a=questionAgents[questionIndex];answers.push({id:a.id,name:a.name,question:makeQuestion(a),answer:''});log('[VOCÊ]','Pergunta do agente #'+a.id+' marcada para confirmar depois.');nextQuestion()});
-reset.addEventListener('click',()=>{mode='idle';projectDescription='';questionIndex=-1;questionAgents=[];answers=[];finalBrief='';chat.replaceChildren();log('[SISTEMA]','Sessão reiniciada. Digite /iniciar para convocar os 100 agentes.');state.textContent='SISTEMA EM ESPERA — AGUARDANDO COMANDO';updateProgress(0,100,'Aguardando comando inicial.');skip.disabled=true;copy.disabled=true;submitGithub.disabled=true});
-copy.addEventListener('click',async()=>{if(!finalBrief)return;try{await navigator.clipboard.writeText(finalBrief);log('[SISTEMA]','Briefing copiado. Use ENVIAR PROJETO PARA EXECUÇÃO para abrir a solicitação oficial.')}catch(e){const area=el('textarea','command-input');area.value=finalBrief;chat.append(area);log('[SISTEMA]','Cópia automática indisponível. Selecione e copie o texto exibido acima.')}});
-submitGithub.addEventListener('click',()=>{if(!finalBrief)return;const title='[SITE] '+(projectDescription.split(/\r?\n/)[0]||'Novo projeto').slice(0,90);const url='https://github.com/igorbiel1803-alt/100-agentes/issues/new?template=site-request.yml&title='+encodeURIComponent(title);window.open(url,'_blank','noopener');if(navigator.clipboard?.writeText){navigator.clipboard.writeText(projectDescription).then(()=>log('[SISTEMA]','Briefing inicial copiado. Cole no campo Descrição do negócio e complete os dados oficiais.')).catch(()=>log('[SISTEMA]','Formulário aberto. Copie o briefing exibido no terminal e preencha os campos.'));}else{log('[SISTEMA]','Formulário aberto. Copie o briefing exibido no terminal e preencha os campos.');}});
+/* Envio direto ao backend seguro */
+const briefInput=document.querySelector('#project-brief');
+const submitButton=document.querySelector('#command-submit');
+const chat=document.querySelector('#command-chat');
+const state=document.querySelector('#command-state');
+const count=document.querySelector('#command-count');
+const bar=document.querySelector('#command-progress');
+const progressLabel=document.querySelector('#command-progress-label');
+const counter=document.querySelector('#brief-counter');
+const endpoint='https://wevoivlurpeqeuyvpxas.supabase.co/functions/v1/dispatch-site';
+const turnstileSiteKey='1x00000000000000000000AA';
+let turnstileToken='';
+function log(prefix,message){const p=el('p','command-line');const tag=el('span','tag',prefix);p.append(tag,document.createTextNode(' '+message));chat.append(p);chat.scrollTop=chat.scrollHeight}
+function updateReady(){const n=briefInput.value.trim().length;counter.textContent=n.toLocaleString('pt-BR')+' / 8.000 caracteres (mínimo 30)';submitButton.disabled=n<30||n>8000||!turnstileToken}
+briefInput.addEventListener('input',updateReady);
+if(turnstileSiteKey!=='CONFIGURE_TURNSTILE_SITE_KEY'){
+  const turnstileScript=document.createElement('script');
+  turnstileScript.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  turnstileScript.async=true;
+  turnstileScript.defer=true;
+  turnstileScript.onload=()=>window.turnstile.render('#turnstile-container',{sitekey:turnstileSiteKey,callback:t=>{turnstileToken=t;updateReady()},'expired-callback':()=>{turnstileToken='';updateReady()},'error-callback':()=>{turnstileToken='';updateReady()}});
+  document.head.append(turnstileScript);
+}else{
+  log('[CONFIGURAÇÃO]','A chave pública do Cloudflare Turnstile ainda precisa ser configurada. O botão permanece bloqueado até a proteção estar ativa.');
+}
+submitButton.addEventListener('click',async()=>{
+  const brief=briefInput.value.trim();
+  if(brief.length<30||brief.length>8000||!turnstileToken)return;
+  submitButton.disabled=true;
+  state.textContent='ENVIANDO PEDIDO AO BACKEND';
+  count.textContent='000 / 100';
+  bar.style.width='0%';
+  progressLabel.textContent='Validando proteção e solicitando execução ao GitHub Actions.';
+  log('[SISTEMA]','Enviando briefing para o backend seguro...');
+  try{
+    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({brief,turnstileToken})});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.error||'O backend recusou o pedido.');
+    state.textContent='PEDIDO ACEITO PELO BACKEND';
+    progressLabel.textContent='Pedido enviado; acompanhe a execução no GitHub Actions.';
+    log('[DIRETOR-GERAL #100]',result.message||'Pedido aceito para execução.');
+    const link=el('a','preview-link','ACOMPANHAR EXECUÇÃO NO GITHUB ↗');
+    link.href=result.workflowUrl||'https://github.com/igorbiel1803-alt/100-agentes/actions/workflows/run-agents.yml';
+    link.target='_blank';link.rel='noopener';chat.append(link);
+    briefInput.value='';turnstileToken='';updateReady();
+    if(window.turnstile)window.turnstile.reset();
+  }catch(error){
+    state.textContent='ENVIO NÃO CONCLUÍDO';
+    log('[ERRO]',error.message||'Falha de comunicação. Tente novamente.');
+    turnstileToken='';
+    if(window.turnstile)window.turnstile.reset();
+    updateReady();
+  }
+});
+updateReady();
 });
 </script></body></html>
