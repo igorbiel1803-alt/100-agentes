@@ -19,7 +19,7 @@ if not BRIEF:
 def field(*labels):
     for label in labels:
         # Accept "Label: value" and GitHub issue-form headings followed by a value.
-        pattern = r"(?im)^\\s*(?:#{1,6}\\s*)?" + re.escape(label) + r"\\s*(?:[:=-]\\s*(.+?)|\\r?\\n\\s*([^\\r\\n#]+))\\s*$"
+        pattern = r"(?im)^\s*(?:#{1,6}\s*)?" + re.escape(label) + r"\s*(?:[:=-]\s*(.+?)|\r?\n\s*([^\r\n#]+))\s*$"
         match = re.search(pattern, BRIEF)
         if match:
             return (match.group(1) or match.group(2) or "").strip()
@@ -49,23 +49,26 @@ if not objective:
 
 def list_items(*labels):
     for label in labels:
-        # Accept bullet lists in plain-text briefs and GitHub issue-form sections.
         patterns = [
-            r"(?ims)^\\s*" + re.escape(label) + r"\\s*[:=-]\\s*(.*?)(?=^\\s*[A-ZÁÉÍÓÚÂÊÔÃÕÇ][^:\\n]{1,45}\\s*[:=-]|\\Z)",
-            r"(?ims)^\\s*#{1,6}\\s*" + re.escape(label) + r"\\s*\\r?\\n(.*?)(?=^\\s*#{1,6}\\s+|\\Z)",
+            r"(?ims)^\s*" + re.escape(label) + r"\s*[:=-]\s*(.*?)(?=^\s*[A-ZÁÉÍÓÚÂÊÔÃÕÇ][^:\n]{1,45}\s*[:=-]|\Z)",
+            r"(?ims)^\s*#{1,6}\s*" + re.escape(label) + r"\s*\r?\n(.*?)(?=^\s*#{1,6}\s+|\Z)",
         ]
-        match = next((re.search(pattern, BRIEF) for pattern in patterns if re.search(pattern, BRIEF)), None)
+        match = None
+        for pattern in patterns:
+            match = re.search(pattern, BRIEF)
+            if match:
+                break
         if match:
             raw = match.group(1)
             values = []
             for line in raw.splitlines():
-                line = re.sub(r"^\\s*(?:[-*•]|\\d+[.)])\\s*", "", line).strip()
+                line = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", line).strip()
                 if line and not line.startswith("#"):
                     values.append(line[:180])
             if not values:
                 values = [x.strip()[:180] for x in re.split(r"[;|]", raw) if x.strip()]
             return values[:9]
-    return []
+    return ""
 
 items = list_items("serviços", "servicos", "produtos", "cardápio", "cardapio", "especialidades", "o que oferece")
 if not items:
