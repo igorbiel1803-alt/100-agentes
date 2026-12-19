@@ -19,6 +19,12 @@ jobs:
     steps:
       - name: Baixar repositório
         uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar catálogo e estrutura antes da publicação
+        run: python scripts/validate_project.py
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
       - name: Preparar site estático
