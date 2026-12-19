@@ -1,6 +1,12 @@
 # Integração executável — Central de 100 Agentes
 
-## Padrão ultra premium obrigatório\nO arquivo `PREMIUM_STANDARD.md` é o briefing-mestre da equipe. O runtime o injeta em cada chamada dos especialistas e do Diretor-geral, cobrindo direção criativa, identidade visual, UI/UX, responsividade, motion, conversão, copywriting, engenharia, SEO, acessibilidade, desempenho e QA. Depois da auditoria inicial, os especialistas recebem as críticas e podem revisar suas entregas em até duas rodadas; o Diretor-geral realiza uma auditoria final.\n\n## O que foi integrado
+## Padrão ultra premium obrigatório\nO arquivo `PREMIUM_STANDARD.md` é o briefing-mestre da equipe. O runtime o injeta em cada chamada dos especialistas e do Diretor-geral, cobrindo direção criativa, identidade visual, UI/UX, responsividade, motion, conversão, copywriting, engenharia, SEO, acessibilidade, desempenho e QA. Depois da auditoria inicial, os especialistas recebem as críticas e podem revisar suas entregas em até duas rodadas; o Diretor-geral realiza uma auditoria final.\n\n## Pesquisa externa e correção imediata
+
+O padrão mestre agora exige pesquisa externa por especialidade quando uma ferramenta de navegação estiver realmente conectada, com URLs, data de consulta e achados verificáveis. Também exige propostas originais, análise de referências e correção imediata de defeitos confirmados, seguida de repetição do teste e regressão.
+
+**Limite técnico importante:** o runtime atual executado no GitHub Actions chama o modelo por API Chat Completions e não possui, por si só, uma sessão do Google Chrome nem acesso automático a um navegador. Portanto, ele não pode afirmar que pesquisou no Google ou abriu sites. Quando não houver ferramenta de navegação conectada ao ambiente, os agentes devem marcar PESQUISA EXTERNA NÃO EXECUTADA e listar o que precisa ser verificado. Para habilitar navegação real dentro da execução automatizada, será necessária uma integração de navegador/pesquisa com credenciais e permissões próprias, configurada no servidor; escrever essa instrução nos prompts não cria acesso ao Chrome.
+
+## O que foi integrado
 
 - Cada perfil em `agents.json` agora possui instrução operacional e prompt de sistema específicos para sua função.
 - `agent_runtime.py` carrega o catálogo, executa os especialistas selecionados por meio de um provedor compatível com a API Chat Completions e envia os resultados ao Diretor-geral (#100) para revisão.
