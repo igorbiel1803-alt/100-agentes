@@ -162,12 +162,16 @@ def main():
     reports_dir = ROOT / "agent-reports"
     reports_dir.mkdir(exist_ok=True)
     results = []
+    repository_context = build_repository_context()
+    print(f"Snapshot de código carregado ({len(repository_context)} caracteres; somente leitura).")
     print(f"Executando {len(selected)} especialistas e o Diretor-geral. Modelo: {RESEARCH_MODEL if WEB_SEARCH_ENABLED else MODEL}. Pesquisa web: {'ATIVA' if WEB_SEARCH_ENABLED else 'DESATIVADA'}")
 
     for agent_id in selected:
         agent = by_id[agent_id]
         print(f"Executando agente #{agent_id}: {agent['name']}")
         user_prompt = (
+            "CONTEXTO REAL DO REPOSITÓRIO — SOMENTE LEITURA; use os caminhos e conteúdos abaixo como fonte de verdade:\\n"
+            f"{repository_context}\\n\\n"
             "PADRÃO MESTRE OBRIGATÓRIO — APLIQUE TODAS AS REGRAS RELEVANTES:\n"
             f"{premium_standard}\n\n"
             f"BRIEFING DESTE PROJETO:\n{BRIEF}\n\n"
@@ -192,6 +196,7 @@ def main():
 
     def director_review(revision_label, use_web_search=True):
         review_prompt = (
+            "CONTEXTO REAL DO REPOSITÓRIO — SOMENTE LEITURA:\\n" + repository_context + "\\n\\n"
             "PADRÃO MESTRE OBRIGATÓRIO:\n" + premium_standard + "\n\n"
             f"BRIEFING ORIGINAL:\n{BRIEF}\n\n"
             f"RELATÓRIOS DOS ESPECIALISTAS ({revision_label}):\n"
@@ -219,6 +224,7 @@ def main():
         for item in results:
             agent = by_id[item["id"]]
             correction_prompt = (
+                "CONTEXTO REAL DO REPOSITÓRIO — SOMENTE LEITURA:\\n" + repository_context + "\\n\\n"
                 "PADRÃO MESTRE OBRIGATÓRIO:\n" + premium_standard + "\n\n"
                 f"BRIEFING ORIGINAL:\n{BRIEF}\n\n"
                 f"SUA ENTREGA ATUAL:\n{item['report']}\n\n"
