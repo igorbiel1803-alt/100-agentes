@@ -39,6 +39,8 @@ for agent in catalog:
 director = next(agent for agent in catalog if agent["id"] == 100)
 require("Diretor-geral" in director["name"], "agent #100 must remain the general director")
 
+compile((ROOT / "agent_runtime.py").read_text(encoding="utf-8"), "agent_runtime.py", "exec")
+
 html = (ROOT / "index.html").read_text(encoding="utf-8")
 parser = MarkupCheck()
 parser.feed(html)
