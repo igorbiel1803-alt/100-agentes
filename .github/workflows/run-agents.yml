@@ -59,6 +59,15 @@ jobs:
           BRANCH="agents/proposals-${RUN_ID}"
           git switch -c "$BRANCH"
           git apply "$PATCH"
+          while IFS= read -r changed; do
+            case "$changed" in
+              *.html|*.css|*.js|*.ts|*.md|*.json|*.py) ;;
+              *) echo "Caminho fora da lista permitida: $changed"; exit 1 ;;
+            esac
+            case "$changed" in
+              .github/*|agent_runtime.py|agents.json|PREMIUM_STANDARD.md|INTEGRATION.md|OPERATING_STANDARD.md|WORKFLOW.md) echo "Arquivo protegido: $changed"; exit 1 ;;
+            esac
+          done < <(git diff --name-only)
           git diff --check
           python -m py_compile agent_runtime.py
           python -c "import json; a=json.load(open('agents.json', encoding='utf-8')); assert len(a)==100; assert len({x['id'] for x in a})==100"
