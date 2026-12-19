@@ -8,14 +8,12 @@ O responsável pelo repositório pode definir a variável `OPENAI_RESEARCH_MODEL
 
 ## Pesquisa externa e correção imediata
 
-O padrão mestre agora exige pesquisa externa por especialidade quando uma ferramenta de navegação estiver realmente conectada, com URLs, data de consulta e achados verificáveis. Também exige propostas originais, análise de referências e correção imediata de defeitos confirmados, seguida de repetição do teste e regressão.
-
-**Limite técnico importante:** o runtime atual executado no GitHub Actions chama o modelo por API Chat Completions e não possui, por si só, uma sessão do Google Chrome nem acesso automático a um navegador. Portanto, ele não pode afirmar que pesquisou no Google ou abriu sites. Quando não houver ferramenta de navegação conectada ao ambiente, os agentes devem marcar PESQUISA EXTERNA NÃO EXECUTADA e listar o que precisa ser verificado. Para habilitar navegação real dentro da execução automatizada, será necessária uma integração de navegador/pesquisa com credenciais e permissões próprias, configurada no servidor; escrever essa instrução nos prompts não cria acesso ao Chrome.
+O padrão mestre exige pesquisa web por especialidade, registro de URLs, data de consulta e achados verificáveis. A pesquisa é executada pela ferramenta web_search da Responses API nas análises iniciais, não por uma janela visual do Google Chrome. Também exige propostas originais, análise de referências e correção imediata de defeitos confirmados, seguida de repetição do teste e regressão. Se a ferramenta falhar ou o modelo não tiver acesso, a execução deve falhar explicitamente, sem alegar pesquisa inexistente.
 
 ## O que foi integrado
 
 - Cada perfil em `agents.json` agora possui instrução operacional e prompt de sistema específicos para sua função.
-- `agent_runtime.py` carrega o catálogo, executa os especialistas selecionados por meio de um provedor compatível com a API Chat Completions e envia os resultados ao Diretor-geral (#100) para revisão.
+- `agent_runtime.py` carrega o catálogo, executa as análises iniciais com pesquisa web via Responses API (web_search), usa Chat Completions nas rodadas de revisão sem nova pesquisa e envia os resultados ao Diretor-geral (#100).
 - O workflow `.github/workflows/run-agents.yml` inicia a execução manualmente e disponibiliza os relatórios como artefato do GitHub Actions.
 - O Diretor-geral consolida dependências, conflitos, critérios de aceite e uma decisão de próxima etapa.
 
