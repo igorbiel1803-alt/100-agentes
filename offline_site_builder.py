@@ -70,7 +70,7 @@ def list_items(*labels):
             return values[:9]
     return ""
 
-items = list_items("serviços", "servicos", "produtos", "cardápio", "cardapio", "especialidades", "o que oferece")
+items = list_items("produtos e serviços", "produtos e servicos", "serviços", "servicos", "produtos", "cardápio", "cardapio", "especialidades", "o que oferece")
 if not items:
     items = list_items("diferenciais", "benefícios", "beneficios")
 digits = re.sub(r"\D", "", whatsapp_raw)
