@@ -10,6 +10,8 @@ Catálogo de 100 funções especializadas, com responsabilidades individuais, en
 - `OPERATING_STANDARD.md`: padrão profissional de qualidade, segurança e correção de defeitos.
 - `WORKFLOW.md`: fluxo de trabalho do briefing até a publicação e pós-lançamento.
 - `CURRICULUM.md`: trilhas de estudo e fontes técnicas.\n- `agent_runtime.py`: runtime que executa especialistas e revisão do Diretor-geral.\n- `.github/workflows/run-agents.yml`: execução manual da equipe por GitHub Actions.\n- `INTEGRATION.md`: configuração segura, seleção de agentes e limites operacionais.\n- `PREMIUM_STANDARD.md`: briefing-mestre obrigatório para todos os 100 agentes, com direção criativa, UI, UX, motion, engenharia, SEO e QA.
+- `AGENCY_PLAYBOOK.md`: governança da agência, matriz dos 90 papéis em 13 departamentos, cadeia de cinco revisões e protocolo de correção.
+- `scripts/validate_project.py`: validação automatizada do catálogo e da estrutura mínima antes da publicação.
 
 ## Equipe
 - Design profissional: 15

@@ -42,3 +42,7 @@ Só publicar quando os critérios essenciais de aceite estiverem aprovados, defe
 
 ## Responsabilidade do diretor-geral
 O agente #100 coordena, resolve conflitos, cobra evidências, solicita correções e aprova ou bloqueia a entrega. A aprovação não substitui testes técnicos independentes.
+
+
+## Governança ampliada
+Consulte `AGENCY_PLAYBOOK.md` para a matriz de 90 papéis profissionais em 13 departamentos, a relação com os 100 perfis operacionais, a cadeia de revisão em cinco níveis e os critérios formais de go/no-go. Todos os 100 prompts incorporam o padrão mestre compartilhado.

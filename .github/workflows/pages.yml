@@ -19,12 +19,20 @@ jobs:
     steps:
       - name: Baixar repositório
         uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar catálogo, estrutura e sintaxe antes da publicação
+        run: |
+          python scripts/validate_project.py
+          python -m py_compile agent_runtime.py
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
       - name: Preparar site estático
         run: |
           mkdir -p _site
-          cp index.html agents.json CURRICULUM.md README.md _site/
+          cp index.html agents.json CURRICULUM.md README.md PREMIUM_STANDARD.md AGENCY_PLAYBOOK.md INTEGRATION.md _site/
       - name: Enviar artefato
         uses: actions/upload-pages-artifact@v3
         with:
