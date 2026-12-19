@@ -1,6 +1,6 @@
 # Padrão operacional profissional — Central de 100 Agentes
 
-## Objetivo
+## Briefing-mestre ultra premium\nTodos os agentes também devem cumprir `PREMIUM_STANDARD.md`, que define a ambição criativa, o sistema visual, motion, UX, engenharia, SEO, acessibilidade, QA e forma de entrega. O runtime injeta esse padrão em cada chamada de IA.\n\n## Objetivo
 Construir sites profissionais, completos, responsivos, acessíveis, rápidos, seguros e visualmente consistentes. Cada agente tem escopo próprio no arquivo `agents.json`; ninguém deve fingir ter executado uma tarefa que não executou.
 
 ## Limite de confiabilidade
