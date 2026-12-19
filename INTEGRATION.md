@@ -1,6 +1,12 @@
 # Integração executável — Central de 100 Agentes
 
-## Padrão ultra premium obrigatório\nO arquivo `PREMIUM_STANDARD.md` é o briefing-mestre da equipe. O runtime o injeta em cada chamada dos especialistas e do Diretor-geral, cobrindo direção criativa, identidade visual, UI/UX, responsividade, motion, conversão, copywriting, engenharia, SEO, acessibilidade, desempenho e QA. Depois da auditoria inicial, os especialistas recebem as críticas e podem revisar suas entregas em até duas rodadas; o Diretor-geral realiza uma auditoria final.\n\n## Pesquisa externa e correção imediata
+## Padrão ultra premium obrigatório\nO arquivo `PREMIUM_STANDARD.md` é o briefing-mestre da equipe. O runtime o injeta em cada chamada dos especialistas e do Diretor-geral, cobrindo direção criativa, identidade visual, UI/UX, responsividade, motion, conversão, copywriting, engenharia, SEO, acessibilidade, desempenho e QA. Depois da auditoria inicial, os especialistas recebem as críticas e podem revisar suas entregas em até duas rodadas; o Diretor-geral realiza uma auditoria final.\n\n## Pesquisa web conectada ao runtime
+
+O workflow agora habilita a ferramenta oficial `web_search` da Responses API nas análises iniciais dos especialistas e na primeira auditoria do Diretor-geral. O runtime usa `OPENAI_RESEARCH_MODEL` (padrão `gpt-6.3-astra`), limita cada chamada com pesquisa a até duas chamadas de busca e registra as URLs citadas nos relatórios. As rodadas de correção reutilizam as fontes já levantadas, sem repetir automaticamente a pesquisa e multiplicar custos.
+
+O responsável pelo repositório pode definir a variável `OPENAI_RESEARCH_MODEL` em Settings → Secrets and variables → Actions → Variables se quiser selecionar outro modelo compatível com a ferramenta web_search. A execução exige que a conta de API tenha acesso ao modelo e à ferramenta; se não tiver, a execução falha explicitamente, sem simular pesquisa. A ferramenta faz pesquisa web pela API; não abre uma janela visual do Google Chrome.
+
+## Pesquisa externa e correção imediata
 
 O padrão mestre agora exige pesquisa externa por especialidade quando uma ferramenta de navegação estiver realmente conectada, com URLs, data de consulta e achados verificáveis. Também exige propostas originais, análise de referências e correção imediata de defeitos confirmados, seguida de repetição do teste e regressão.
 
