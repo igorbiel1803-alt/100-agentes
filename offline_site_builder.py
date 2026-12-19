@@ -18,11 +18,18 @@ if not BRIEF:
 
 def field(*labels):
     for label in labels:
-        # Accept "Label: value" and GitHub issue-form headings followed by a value.
-        pattern = r"(?im)^\s*(?:#{1,6}\s*)?" + re.escape(label) + r"\s*(?:[:=-]\s*(.+?)|\r?\n\s*([^\r\n#]+))\s*$"
-        match = re.search(pattern, BRIEF)
-        if match:
-            return (match.group(1) or match.group(2) or "").strip()
+        inline = re.search(
+            r"(?im)^\s*(?:#{1,6}\s*)?" + re.escape(label) + r"\s*[:=-]\s*(.+?)\s*$",
+            BRIEF,
+        )
+        if inline:
+            return inline.group(1).strip()
+        section = re.search(
+            r"(?ims)^\s*#{1,6}\s*" + re.escape(label) + r"\s*\r?\n(.*?)(?=^\s*#{1,6}\s+|\Z)",
+            BRIEF,
+        )
+        if section:
+            return section.group(1).strip()
     return ""
 
 def safe(value):
