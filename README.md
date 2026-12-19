@@ -2,14 +2,14 @@
 
 Catálogo de 100 funções especializadas, com responsabilidades individuais, entregáveis e critérios de qualidade. A equipe está organizada para projetar, desenvolver, animar, testar e preparar sites profissionais.
 
-> **Transparência:** os perfis e padrões operacionais estão definidos no repositório, mas ainda não são 100 IAs autônomas executando tarefas. Para isso, será necessário conectar um provedor de modelos, um orquestrador, credenciais seguras e ferramentas de execução.
+ > **Operação real:** os 100 perfis agora incluem instruções especializadas. O runtime e o workflow manual executam os especialistas selecionados e encaminham os relatórios ao Diretor-geral (#100). A primeira execução real depende de um responsável autorizado configurar a credencial privada do provedor, conforme [INTEGRATION.md](INTEGRATION.md).
 
 ## Arquivos principais
 - `index.html`: painel responsivo para consultar e filtrar os agentes.
 - `agents.json`: catálogo de 100 perfis com missões, responsabilidades, entregáveis e critérios próprios.
 - `OPERATING_STANDARD.md`: padrão profissional de qualidade, segurança e correção de defeitos.
 - `WORKFLOW.md`: fluxo de trabalho do briefing até a publicação e pós-lançamento.
-- `CURRICULUM.md`: trilhas de estudo e fontes técnicas.
+- `CURRICULUM.md`: trilhas de estudo e fontes técnicas.\n- `agent_runtime.py`: runtime que executa especialistas e revisão do Diretor-geral.\n- `.github/workflows/run-agents.yml`: execução manual da equipe por GitHub Actions.\n- `INTEGRATION.md`: configuração segura, seleção de agentes e limites operacionais.
 
 ## Equipe
 - Design profissional: 15
