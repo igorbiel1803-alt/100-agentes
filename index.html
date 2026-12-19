@@ -122,8 +122,13 @@ let turnstileToken='';
 function log(prefix,message){const p=el('p','command-line');const tag=el('span','tag',prefix);p.append(tag,document.createTextNode(' '+message));chat.append(p);chat.scrollTop=chat.scrollHeight}
 function updateReady(){const n=briefInput.value.trim().length;counter.textContent=n.toLocaleString('pt-BR')+' / 8.000 caracteres (mínimo 30)';submitButton.disabled=n<30||n>8000||!turnstileToken}
 briefInput.addEventListener('input',updateReady);
-if(turnstileSiteKey!=='CONFIGURE_TURNSTILE_SITE_KEY'&&window.turnstile){
-  window.turnstile.render('#turnstile-container',{sitekey:turnstileSiteKey,callback:t=>{turnstileToken=t;updateReady()},'expired-callback':()=>{turnstileToken='';updateReady()},'error-callback':()=>{turnstileToken='';updateReady()}});
+if(turnstileSiteKey!=='CONFIGURE_TURNSTILE_SITE_KEY'){
+  const turnstileScript=document.createElement('script');
+  turnstileScript.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  turnstileScript.async=true;
+  turnstileScript.defer=true;
+  turnstileScript.onload=()=>window.turnstile.render('#turnstile-container',{sitekey:turnstileSiteKey,callback:t=>{turnstileToken=t;updateReady()},'expired-callback':()=>{turnstileToken='';updateReady()},'error-callback':()=>{turnstileToken='';updateReady()}});
+  document.head.append(turnstileScript);
 }else{
   log('[CONFIGURAÇÃO]','A chave pública do Cloudflare Turnstile ainda precisa ser configurada. O botão permanece bloqueado até a proteção estar ativa.');
 }
