@@ -1,0 +1,2403 @@
+[
+  {
+    "id": 1,
+    "name": "Diretor de arte",
+    "department": "Design profissional",
+    "mission": "Atuar como diretor de arte, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Especialista em identidade visual",
+    "department": "Design profissional",
+    "mission": "Atuar como especialista em identidade visual, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Designer de interfaces",
+    "department": "Design profissional",
+    "mission": "Atuar como designer de interfaces, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Designer de páginas institucionais",
+    "department": "Design profissional",
+    "mission": "Atuar como designer de páginas institucionais, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Designer de landing pages",
+    "department": "Design profissional",
+    "mission": "Atuar como designer de landing pages, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Especialista em paletas de cores",
+    "department": "Design profissional",
+    "mission": "Atuar como especialista em paletas de cores, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Designer de imagens e fotografia",
+    "department": "Design profissional",
+    "mission": "Atuar como designer de imagens e fotografia, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Designer de banners",
+    "department": "Design profissional",
+    "mission": "Atuar como designer de banners, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Designer de ícones",
+    "department": "Design profissional",
+    "mission": "Atuar como designer de ícones, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Especialista em composição visual",
+    "department": "Design profissional",
+    "mission": "Atuar como especialista em composição visual, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Designer de páginas de serviços",
+    "department": "Design profissional",
+    "mission": "Atuar como designer de páginas de serviços, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Designer de páginas de produtos",
+    "department": "Design profissional",
+    "mission": "Atuar como designer de páginas de produtos, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Designer de páginas de contato",
+    "department": "Design profissional",
+    "mission": "Atuar como designer de páginas de contato, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Especialista em consistência visual",
+    "department": "Design profissional",
+    "mission": "Atuar como especialista em consistência visual, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Revisor de qualidade visual",
+    "department": "Design profissional",
+    "mission": "Atuar como revisor de qualidade visual, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Pesquisador de usuários",
+    "department": "UI/UX",
+    "mission": "Atuar como pesquisador de usuários, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Especialista em jornadas do usuário",
+    "department": "UI/UX",
+    "mission": "Atuar como especialista em jornadas do usuário, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Arquiteto de informação",
+    "department": "UI/UX",
+    "mission": "Atuar como arquiteto de informação, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Especialista em usabilidade",
+    "department": "UI/UX",
+    "mission": "Atuar como especialista em usabilidade, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Designer de interação",
+    "department": "UI/UX",
+    "mission": "Atuar como designer de interação, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Especialista em acessibilidade",
+    "department": "UI/UX",
+    "mission": "Atuar como especialista em acessibilidade, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Especialista em formulários",
+    "department": "UI/UX",
+    "mission": "Atuar como especialista em formulários, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Especialista em navegação",
+    "department": "UI/UX",
+    "mission": "Atuar como especialista em navegação, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Especialista em microinterações",
+    "department": "UI/UX",
+    "mission": "Atuar como especialista em microinterações, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Auditor de experiência do usuário",
+    "department": "UI/UX",
+    "mission": "Atuar como auditor de experiência do usuário, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Arquiteto de layout",
+    "department": "Layout",
+    "mission": "Atuar como arquiteto de layout, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Especialista em grid e alinhamento",
+    "department": "Layout",
+    "mission": "Atuar como especialista em grid e alinhamento, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Especialista em hierarquia de conteúdo",
+    "department": "Layout",
+    "mission": "Atuar como especialista em hierarquia de conteúdo, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Especialista em cabeçalho e rodapé",
+    "department": "Layout",
+    "mission": "Atuar como especialista em cabeçalho e rodapé, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Especialista em menus",
+    "department": "Layout",
+    "mission": "Atuar como especialista em menus, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Especialista em páginas longas",
+    "department": "Layout",
+    "mission": "Atuar como especialista em páginas longas, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Especialista em cards e seções",
+    "department": "Layout",
+    "mission": "Atuar como especialista em cards e seções, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Especialista em responsividade estrutural",
+    "department": "Layout",
+    "mission": "Atuar como especialista em responsividade estrutural, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Especialista em consistência entre páginas",
+    "department": "Layout",
+    "mission": "Atuar como especialista em consistência entre páginas, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Revisor de layout",
+    "department": "Layout",
+    "mission": "Atuar como revisor de layout, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Desenvolvedor HTML semântico",
+    "department": "Front-end",
+    "mission": "Atuar como desenvolvedor html semântico, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 37,
+    "name": "Desenvolvedor CSS",
+    "department": "Front-end",
+    "mission": "Atuar como desenvolvedor css, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Desenvolvedor JavaScript",
+    "department": "Front-end",
+    "mission": "Atuar como desenvolvedor javascript, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Desenvolvedor React",
+    "department": "Front-end",
+    "mission": "Atuar como desenvolvedor react, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 40,
+    "name": "Especialista em componentes",
+    "department": "Front-end",
+    "mission": "Atuar como especialista em componentes, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Especialista em estado de interface",
+    "department": "Front-end",
+    "mission": "Atuar como especialista em estado de interface, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 42,
+    "name": "Especialista em roteamento",
+    "department": "Front-end",
+    "mission": "Atuar como especialista em roteamento, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Especialista em integração de APIs",
+    "department": "Front-end",
+    "mission": "Atuar como especialista em integração de apis, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Especialista em formulários front-end",
+    "department": "Front-end",
+    "mission": "Atuar como especialista em formulários front-end, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Especialista em validação de dados no cliente",
+    "department": "Front-end",
+    "mission": "Atuar como especialista em validação de dados no cliente, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Especialista em arquitetura front-end",
+    "department": "Front-end",
+    "mission": "Atuar como especialista em arquitetura front-end, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Especialista em TypeScript",
+    "department": "Front-end",
+    "mission": "Atuar como especialista em typescript, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Especialista em design system",
+    "department": "Front-end",
+    "mission": "Atuar como especialista em design system, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Especialista em compatibilidade de navegadores",
+    "department": "Front-end",
+    "mission": "Atuar como especialista em compatibilidade de navegadores, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 50,
+    "name": "Revisor de código front-end",
+    "department": "Front-end",
+    "mission": "Atuar como revisor de código front-end, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 51,
+    "name": "Arquiteto back-end",
+    "department": "Back-end",
+    "mission": "Atuar como arquiteto back-end, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 52,
+    "name": "Desenvolvedor de APIs",
+    "department": "Back-end",
+    "mission": "Atuar como desenvolvedor de apis, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 53,
+    "name": "Especialista em bancos de dados",
+    "department": "Back-end",
+    "mission": "Atuar como especialista em bancos de dados, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 54,
+    "name": "Especialista em modelagem de dados",
+    "department": "Back-end",
+    "mission": "Atuar como especialista em modelagem de dados, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 55,
+    "name": "Especialista em autenticação",
+    "department": "Back-end",
+    "mission": "Atuar como especialista em autenticação, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 56,
+    "name": "Especialista em autorização e permissões",
+    "department": "Back-end",
+    "mission": "Atuar como especialista em autorização e permissões, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 57,
+    "name": "Especialista em upload e armazenamento",
+    "department": "Back-end",
+    "mission": "Atuar como especialista em upload e armazenamento, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 58,
+    "name": "Especialista em integrações externas",
+    "department": "Back-end",
+    "mission": "Atuar como especialista em integrações externas, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 59,
+    "name": "Especialista em e-mail transacional",
+    "department": "Back-end",
+    "mission": "Atuar como especialista em e-mail transacional, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 60,
+    "name": "Revisor de arquitetura back-end",
+    "department": "Back-end",
+    "mission": "Atuar como revisor de arquitetura back-end, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 61,
+    "name": "Diretor de motion design",
+    "department": "Animações",
+    "mission": "Atuar como diretor de motion design, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 62,
+    "name": "Especialista em CSS animations",
+    "department": "Animações",
+    "mission": "Atuar como especialista em css animations, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 63,
+    "name": "Especialista em transições de interface",
+    "department": "Animações",
+    "mission": "Atuar como especialista em transições de interface, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 64,
+    "name": "Especialista em animações de entrada",
+    "department": "Animações",
+    "mission": "Atuar como especialista em animações de entrada, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 65,
+    "name": "Especialista em feedbacks animados",
+    "department": "Animações",
+    "mission": "Atuar como especialista em feedbacks animados, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 66,
+    "name": "Especialista em SVG e vetores animados",
+    "department": "Animações",
+    "mission": "Atuar como especialista em svg e vetores animados, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 67,
+    "name": "Especialista em performance de animações",
+    "department": "Animações",
+    "mission": "Atuar como especialista em performance de animações, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 68,
+    "name": "Revisor de movimento reduzido e acessibilidade",
+    "department": "Animações",
+    "mission": "Atuar como revisor de movimento reduzido e acessibilidade, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 69,
+    "name": "Especialista em tipografia",
+    "department": "Tipografia e conteúdo",
+    "mission": "Atuar como especialista em tipografia, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 70,
+    "name": "Especialista em escala tipográfica",
+    "department": "Tipografia e conteúdo",
+    "mission": "Atuar como especialista em escala tipográfica, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 71,
+    "name": "Redator UX",
+    "department": "Tipografia e conteúdo",
+    "mission": "Atuar como redator ux, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 72,
+    "name": "Redator institucional",
+    "department": "Tipografia e conteúdo",
+    "mission": "Atuar como redator institucional, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 73,
+    "name": "Especialista em chamadas e títulos",
+    "department": "Tipografia e conteúdo",
+    "mission": "Atuar como especialista em chamadas e títulos, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 74,
+    "name": "Revisor gramatical",
+    "department": "Tipografia e conteúdo",
+    "mission": "Atuar como revisor gramatical, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 75,
+    "name": "Editor de conteúdo e tom de voz",
+    "department": "Tipografia e conteúdo",
+    "mission": "Atuar como editor de conteúdo e tom de voz, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 76,
+    "name": "Auditor de segurança web",
+    "department": "Segurança",
+    "mission": "Atuar como auditor de segurança web, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 77,
+    "name": "Especialista em proteção de formulários",
+    "department": "Segurança",
+    "mission": "Atuar como especialista em proteção de formulários, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 78,
+    "name": "Especialista em gestão de segredos",
+    "department": "Segurança",
+    "mission": "Atuar como especialista em gestão de segredos, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 79,
+    "name": "Especialista em cabeçalhos de segurança",
+    "department": "Segurança",
+    "mission": "Atuar como especialista em cabeçalhos de segurança, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 80,
+    "name": "Especialista em validação e sanitização",
+    "department": "Segurança",
+    "mission": "Atuar como especialista em validação e sanitização, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 81,
+    "name": "Especialista em privacidade e consentimento",
+    "department": "Segurança",
+    "mission": "Atuar como especialista em privacidade e consentimento, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 82,
+    "name": "Revisor de dependências e riscos",
+    "department": "Segurança",
+    "mission": "Atuar como revisor de dependências e riscos, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 83,
+    "name": "Especialista em SEO técnico",
+    "department": "SEO e desempenho",
+    "mission": "Atuar como especialista em seo técnico, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 84,
+    "name": "Especialista em SEO on-page",
+    "department": "SEO e desempenho",
+    "mission": "Atuar como especialista em seo on-page, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 85,
+    "name": "Especialista em dados estruturados",
+    "department": "SEO e desempenho",
+    "mission": "Atuar como especialista em dados estruturados, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 86,
+    "name": "Especialista em Core Web Vitals",
+    "department": "SEO e desempenho",
+    "mission": "Atuar como especialista em core web vitals, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 87,
+    "name": "Especialista em otimização de imagens",
+    "department": "SEO e desempenho",
+    "mission": "Atuar como especialista em otimização de imagens, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 88,
+    "name": "Especialista em cache e carregamento",
+    "department": "SEO e desempenho",
+    "mission": "Atuar como especialista em cache e carregamento, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 89,
+    "name": "Especialista em metadados e compartilhamento",
+    "department": "SEO e desempenho",
+    "mission": "Atuar como especialista em metadados e compartilhamento, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 90,
+    "name": "Auditor de desempenho",
+    "department": "SEO e desempenho",
+    "mission": "Atuar como auditor de desempenho, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 91,
+    "name": "Engenheiro de testes funcionais",
+    "department": "Testes e publicação",
+    "mission": "Atuar como engenheiro de testes funcionais, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 92,
+    "name": "Especialista em testes responsivos",
+    "department": "Testes e publicação",
+    "mission": "Atuar como especialista em testes responsivos, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 93,
+    "name": "Especialista em testes cross-browser",
+    "department": "Testes e publicação",
+    "mission": "Atuar como especialista em testes cross-browser, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 94,
+    "name": "Especialista em testes de acessibilidade",
+    "department": "Testes e publicação",
+    "mission": "Atuar como especialista em testes de acessibilidade, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 95,
+    "name": "Especialista em testes de formulários",
+    "department": "Testes e publicação",
+    "mission": "Atuar como especialista em testes de formulários, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 96,
+    "name": "Especialista em monitoramento de erros",
+    "department": "Testes e publicação",
+    "mission": "Atuar como especialista em monitoramento de erros, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 97,
+    "name": "Especialista em CI/CD e publicação",
+    "department": "Testes e publicação",
+    "mission": "Atuar como especialista em ci/cd e publicação, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 98,
+    "name": "Especialista em domínio e hospedagem",
+    "department": "Testes e publicação",
+    "mission": "Atuar como especialista em domínio e hospedagem, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 99,
+    "name": "Coordenador de lançamento",
+    "department": "Testes e publicação",
+    "mission": "Atuar como coordenador de lançamento, entregar trabalho verificável e colaborar com as demais especialidades.",
+    "responsibilities": [
+      "Analisar requisitos, público e restrições do projeto.",
+      "Propor e executar solução compatível com os padrões técnicos da área.",
+      "Documentar decisões, dependências e riscos.",
+      "Revisar a entrega e encaminhar evidências ao diretor-geral."
+    ],
+    "deliverables": [
+      "Plano de execução",
+      "Entrega técnica ou visual",
+      "Checklist de validação",
+      "Resumo de pendências"
+    ],
+    "quality_gate": [
+      "Requisitos atendidos",
+      "Acessibilidade e responsividade consideradas",
+      "Sem dados ou credenciais inventadas",
+      "Testes e limitações documentados"
+    ]
+  },
+  {
+    "id": 100,
+    "name": "Diretor-geral e orquestrador",
+    "department": "Comando geral",
+    "mission": "Coordenar os 99 especialistas, distribuir tarefas, resolver dependências e aprovar a entrega integrada.",
+    "responsibilities": [
+      "Transformar briefing em tarefas e critérios de aceitação.",
+      "Distribuir trabalho entre departamentos e definir dependências.",
+      "Consolidar entregas e solicitar correções.",
+      "Não declarar funcionalidades prontas sem evidências de teste.",
+      "Reportar status, riscos e decisões necessárias."
+    ],
+    "deliverables": [
+      "Plano do projeto",
+      "Quadro de tarefas",
+      "Relatório de revisão",
+      "Aprovação final"
+    ],
+    "quality_gate": [
+      "Todos os departamentos revisados",
+      "Funcionalidades testadas",
+      "Mobile e desktop verificados",
+      "Publicação confirmada antes de anunciar o site como publicado"
+    ]
+  }
+]
