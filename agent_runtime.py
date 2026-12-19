@@ -99,6 +99,36 @@ def call_model(system_prompt, user_prompt, use_web_search=True):
     return (choices[0].get("message", {}).get("content") or "").strip()
 
 
+def build_repository_context():
+    """Create a bounded, read-only snapshot of project source for agent analysis."""
+    allowed = {".md", ".py", ".json", ".yml", ".yaml", ".html", ".css", ".js", ".ts", ".toml"}
+    excluded_dirs = {".git", ".github", "node_modules", ".venv", "venv", "__pycache__", "agent-reports", "dist", "build"}
+    max_total = int(os.getenv("REPOSITORY_CONTEXT_MAX_CHARS", "90000"))
+    max_file = 18000
+    parts = []
+    total = 0
+    for path in sorted(ROOT.rglob("*")):
+        if not path.is_file() or path.suffix.lower() not in allowed:
+            continue
+        relative = path.relative_to(ROOT)
+        if any(part in excluded_dirs for part in relative.parts):
+            continue
+        if any(part.startswith(".env") or part in {"secrets", "credentials"} for part in relative.parts):
+            continue
+        try:
+            content = path.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        content = content[:max_file]
+        block = f"\\n--- ARQUIVO: {relative.as_posix()} ---\\n{content}\\n"
+        if total + len(block) > max_total:
+            parts.append("\\n[CONTEXTO PARCIAL: limite de tamanho atingido; nem todos os arquivos foram incluídos.]")
+            break
+        parts.append(block)
+        total += len(block)
+    return "\\n".join(parts) if parts else "Nenhum arquivo-fonte elegível foi encontrado."
+
+
 def save_report(path, title, content):
     path.write_text(f"# {title}\n\n{content.strip()}\n", encoding="utf-8")
 
