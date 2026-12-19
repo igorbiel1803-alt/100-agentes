@@ -42,7 +42,7 @@ for agent in catalog:
 director = next(agent for agent in catalog if agent["id"] == 100)
 require("Diretor-geral" in director["name"], "agent #100 must remain the general director")
 
-for source in ("agent_runtime.py", "offline_site_builder.py", "scripts/validate_generated_site.py", "scripts/run_specialist_workers.py"):
+for source in ("agent_runtime.py", "offline_site_builder.py", "scripts/validate_generated_site.py", "scripts/run_specialist_workers.py", "scripts/generate_quality_governance_reports.py"):
     compile((ROOT / source).read_text(encoding="utf-8"), source, "exec")
 
 html = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -66,6 +66,6 @@ require((ROOT / ".github/ISSUE_TEMPLATE/site-request.yml").is_file(), "site requ
 require((ROOT / "scripts/run_specialist_workers.py").is_file(), "specialist worker engine missing")
 require("AGENCY_PLAYBOOK.md" in html or (ROOT / "AGENCY_PLAYBOOK.md").exists(),
         "agency playbook missing")
-for path in ("PREMIUM_STANDARD.md", "AGENCY_PLAYBOOK.md", "CURRICULUM.md", "README.md"):
+for path in ("PREMIUM_STANDARD.md", "AGENCY_PLAYBOOK.md", "CURRICULUM.md", "README.md", "MASTER_OPERATIONS_MANUAL.md", "ERROR_BOOK.md", "MASTER_QA_CHECKLIST.md"):
     require((ROOT / path).is_file(), f"required published file missing: {path}")
-print("VALIDATION PASSED: 100 agents, IDs 1–100, master prompts, one H1, unique IDs and terminal command.")
+print("VALIDATION PASSED: 100 agents, IDs 1–100, master prompts, governance manuals, one H1, unique IDs and terminal command.")
