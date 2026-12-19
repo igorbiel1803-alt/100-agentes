@@ -39,7 +39,8 @@ for agent in catalog:
 director = next(agent for agent in catalog if agent["id"] == 100)
 require("Diretor-geral" in director["name"], "agent #100 must remain the general director")
 
-compile((ROOT / "agent_runtime.py").read_text(encoding="utf-8"), "agent_runtime.py", "exec")
+for source in ("agent_runtime.py", "offline_site_builder.py", "scripts/validate_generated_site.py", "scripts/run_specialist_workers.py"):
+    compile((ROOT / source).read_text(encoding="utf-8"), source, "exec")
 
 html = (ROOT / "index.html").read_text(encoding="utf-8")
 parser = MarkupCheck()
@@ -47,7 +48,12 @@ parser.feed(html)
 require(parser.h1 == 1, f"expected one H1, found {parser.h1}")
 require(not parser.duplicates, f"duplicate HTML IDs: {parser.duplicates}")
 require("/iniciar" in html, "terminal command /iniciar missing")
-require("Olá, mestre!" in html, "agent greeting sequence missing")
+require("command-submit-github" in html, "project submission control missing")
+require("site-request.yml" in html, "official site request form link missing")
+require("issues:" in (ROOT / ".github/workflows/run-agents.yml").read_text(encoding="utf-8"),
+        "automatic issue trigger missing")
+require((ROOT / ".github/ISSUE_TEMPLATE/site-request.yml").is_file(), "site request form missing")
+require((ROOT / "scripts/run_specialist_workers.py").is_file(), "specialist worker engine missing")
 require("AGENCY_PLAYBOOK.md" in html or (ROOT / "AGENCY_PLAYBOOK.md").exists(),
         "agency playbook missing")
 for path in ("PREMIUM_STANDARD.md", "AGENCY_PLAYBOOK.md", "CURRICULUM.md", "README.md"):
