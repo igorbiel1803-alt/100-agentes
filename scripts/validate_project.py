@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Validação estrutural da Central de 100 Agentes antes de publicar."""
+import json
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+class MarkupCheck(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.h1 = 0
+        self.ids = set()
+        self.duplicates = []
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag.lower() == "h1":
+            self.h1 += 1
+        element_id = attrs.get("id")
+        if element_id:
+            if element_id in self.ids:
+                self.duplicates.append(element_id)
+            self.ids.add(element_id)
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit("VALIDATION FAILED: " + message)
+
+catalog = json.loads((ROOT / "agents.json").read_text(encoding="utf-8"))
+ids = [item.get("id") for item in catalog]
+require(len(catalog) == 100, f"expected 100 agents, found {len(catalog)}")
+require(sorted(ids) == list(range(1, 101)), "agent IDs must be unique and cover 1..100")
+require(len({item.get("name") for item in catalog}) == 100, "agent names must be unique")
+for agent in catalog:
+    for field in ("name", "department", "mission", "system_prompt", "operating_instruction"):
+        require(bool(agent.get(field)), f"agent #{agent.get('id')} missing {field}")
+    require(agent.get("operating_contract_version") == "2026.12-ultra-premium",
+            f"agent #{agent['id']} missing master operating contract")
+director = next(agent for agent in catalog if agent["id"] == 100)
+require("Diretor-geral" in director["name"], "agent #100 must remain the general director")
+
+html = (ROOT / "index.html").read_text(encoding="utf-8")
+parser = MarkupCheck()
+parser.feed(html)
+require(parser.h1 == 1, f"expected one H1, found {parser.h1}")
+require(not parser.duplicates, f"duplicate HTML IDs: {parser.duplicates}")
+require("/iniciar" in html, "terminal command /iniciar missing")
+require("Olá, mestre!" in html, "agent greeting sequence missing")
+require("AGENCY_PLAYBOOK.md" in html or (ROOT / "AGENCY_PLAYBOOK.md").exists(),
+        "agency playbook missing")
+for path in ("PREMIUM_STANDARD.md", "AGENCY_PLAYBOOK.md", "CURRICULUM.md", "README.md"):
+    require((ROOT / path).is_file(), f"required published file missing: {path}")
+print("VALIDATION PASSED: 100 agents, IDs 1–100, master prompts, one H1, unique IDs and terminal command.")
