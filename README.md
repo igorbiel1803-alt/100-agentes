@@ -9,8 +9,16 @@ Catálogo de 100 funções especializadas, com responsabilidades individuais, en
 - `agents.json`: catálogo de 100 perfis com missões, responsabilidades, entregáveis e critérios próprios.
 - `OPERATING_STANDARD.md`: padrão profissional de qualidade, segurança e correção de defeitos.
 - `WORKFLOW.md`: fluxo de trabalho do briefing até a publicação e pós-lançamento.
-- `CURRICULUM.md`: trilhas de estudo e fontes técnicas.\n- `agent_runtime.py`: runtime que executa especialistas e revisão do Diretor-geral.\n- `.github/workflows/run-agents.yml`: execução manual da equipe por GitHub Actions.\n- `INTEGRATION.md`: configuração segura, seleção de agentes e limites operacionais.\n- `PREMIUM_STANDARD.md`: briefing-mestre obrigatório para todos os 100 agentes, com direção criativa, UI, UX, motion, engenharia, SEO e QA.
-- `AGENCY_PLAYBOOK.md`: governança da agência, matriz dos 90 papéis em 13 departamentos, cadeia de cinco revisões e protocolo de correção.
+- `CURRICULUM.md`: trilhas de estudo e fontes técnicas.
+- `agent_runtime.py`: runtime que executa especialistas e revisão do Diretor-geral.
+- `.github/workflows/run-agents.yml`: execução manual da equipe por GitHub Actions.
+- `INTEGRATION.md`: configuração segura, seleção de agentes e limites operacionais.
+- `PREMIUM_STANDARD.md`: briefing-mestre obrigatório para todos os 100 agentes, com direção criativa, UI, UX, motion, engenharia, SEO e QA.
+- `AGENCY_PLAYBOOK.md`: governança da agência e matriz de competências.
+- `MASTER_OPERATIONS_MANUAL.md`: manual operacional, motion, fluxo em 12 etapas, papéis #99/#100 e limites do modo offline.
+- `ERROR_BOOK.md`: severidades, protocolo de oito passos e ficha de defeitos.
+- `MASTER_QA_CHECKLIST.md`: checklist mestre de QA e regra de liberação.
+- `scripts/generate_quality_governance_reports.py`: gera relatórios-base dos grupos A–J e registra aprovação como pendente.
 - `scripts/validate_project.py`: validação automatizada do catálogo e da estrutura mínima antes da publicação.
 
 ## Equipe
