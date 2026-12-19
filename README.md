@@ -32,5 +32,9 @@ O processo exige requisitos claros, revisão por especialidade, testes funcionai
 ## Publicação
 O workflow de GitHub Pages está configurado em `.github/workflows/pages.yml` para publicar após push na branch `main`, desde que GitHub Pages esteja habilitado e autorizado nas configurações do repositório. A publicação só deve ser considerada concluída após a execução do workflow e verificação da URL pública.
 
+## Pesquisa externa
+
+As análises iniciais usam a ferramenta `web_search` da Responses API para pesquisar referências atuais e incluir fontes citadas nos relatórios. Isso é pesquisa web pela API, não uma sessão visual do Chrome. O acesso depende do modelo e da ferramenta estarem habilitados na conta de API.
+
 ## Integração de IA
 A definição dos papéis não equivale à execução autônoma. A próxima etapa técnica é configurar um serviço de orquestração, selecionar o provedor de IA, armazenar as chaves em secrets do servidor, definir permissões e conectar ferramentas de forma controlada. Não coloque credenciais no código-fonte nem no navegador.
