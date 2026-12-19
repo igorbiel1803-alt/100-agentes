@@ -120,13 +120,13 @@ def build_repository_context():
         except (UnicodeDecodeError, OSError):
             continue
         content = content[:max_file]
-        block = f"\\n--- ARQUIVO: {relative.as_posix()} ---\\n{content}\\n"
+        block = f"\n--- ARQUIVO: {relative.as_posix()} ---\n{content}\n"
         if total + len(block) > max_total:
-            parts.append("\\n[CONTEXTO PARCIAL: limite de tamanho atingido; nem todos os arquivos foram incluídos.]")
+            parts.append("\n[CONTEXTO PARCIAL: limite de tamanho atingido; nem todos os arquivos foram incluídos.]")
             break
         parts.append(block)
         total += len(block)
-    return "\\n".join(parts) if parts else "Nenhum arquivo-fonte elegível foi encontrado."
+    return "\n".join(parts) if parts else "Nenhum arquivo-fonte elegível foi encontrado."
 
 
 def save_report(path, title, content):
@@ -170,8 +170,8 @@ def main():
         agent = by_id[agent_id]
         print(f"Executando agente #{agent_id}: {agent['name']}")
         user_prompt = (
-            "CONTEXTO REAL DO REPOSITÓRIO — SOMENTE LEITURA; use os caminhos e conteúdos abaixo como fonte de verdade:\\n"
-            f"{repository_context}\\n\\n"
+            "CONTEXTO REAL DO REPOSITÓRIO — SOMENTE LEITURA; use os caminhos e conteúdos abaixo como fonte de verdade:\n"
+            f"{repository_context}\n\n"
             "PADRÃO MESTRE OBRIGATÓRIO — APLIQUE TODAS AS REGRAS RELEVANTES:\n"
             f"{premium_standard}\n\n"
             f"BRIEFING DESTE PROJETO:\n{BRIEF}\n\n"
@@ -196,7 +196,7 @@ def main():
 
     def director_review(revision_label, use_web_search=True):
         review_prompt = (
-            "CONTEXTO REAL DO REPOSITÓRIO — SOMENTE LEITURA:\\n" + repository_context + "\\n\\n"
+            "CONTEXTO REAL DO REPOSITÓRIO — SOMENTE LEITURA:\n" + repository_context + "\n\n"
             "PADRÃO MESTRE OBRIGATÓRIO:\n" + premium_standard + "\n\n"
             f"BRIEFING ORIGINAL:\n{BRIEF}\n\n"
             f"RELATÓRIOS DOS ESPECIALISTAS ({revision_label}):\n"
@@ -224,7 +224,7 @@ def main():
         for item in results:
             agent = by_id[item["id"]]
             correction_prompt = (
-                "CONTEXTO REAL DO REPOSITÓRIO — SOMENTE LEITURA:\\n" + repository_context + "\\n\\n"
+                "CONTEXTO REAL DO REPOSITÓRIO — SOMENTE LEITURA:\n" + repository_context + "\n\n"
                 "PADRÃO MESTRE OBRIGATÓRIO:\n" + premium_standard + "\n\n"
                 f"BRIEFING ORIGINAL:\n{BRIEF}\n\n"
                 f"SUA ENTREGA ATUAL:\n{item['report']}\n\n"
