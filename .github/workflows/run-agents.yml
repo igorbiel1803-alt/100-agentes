@@ -123,7 +123,7 @@ jobs:
           set -euo pipefail
           test -s client-site/index.html
           mkdir -p _site/previews/latest
-          cp index.html agents.json CURRICULUM.md README.md PREMIUM_STANDARD.md AGENCY_PLAYBOOK.md INTEGRATION.md MASTER_OPERATIONS_MANUAL.md ERROR_BOOK.md MASTER_QA_CHECKLIST.md _site/
+          cp index.html agents.json CURRICULUM.md README.md PREMIUM_STANDARD.md VISUAL_REFERENCE_STANDARD.md AGENCY_PLAYBOOK.md INTEGRATION.md MASTER_OPERATIONS_MANUAL.md ERROR_BOOK.md MASTER_QA_CHECKLIST.md _site/
           cp -R client-site/. _site/previews/latest/
       - name: Configurar GitHub Pages para a prévia
         if: success() && hashFiles('client-site/index.html') != '' && hashFiles('agent-reports/site-preview-ready') != ''
