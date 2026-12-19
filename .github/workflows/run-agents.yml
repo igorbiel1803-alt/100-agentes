@@ -56,7 +56,7 @@ jobs:
           PROJECT_BRIEF: ${{ github.event.issue.body || inputs.project_brief }}
         run: |
           mkdir -p agent-reports
-          printf '%s\\n' "$PROJECT_BRIEF" > agent-reports/briefing.txt
+          printf '%s\n' "$PROJECT_BRIEF" > agent-reports/briefing.txt
       - name: Executar especialistas e revisão do Diretor-geral
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -71,7 +71,7 @@ jobs:
       - name: Gerar prévia funcional sem custo (modo offline)
         if: success() && (github.event_name == 'issues' || inputs.execution_mode == 'offline')
         env:
-          PROJECT_BRIEF: ${{ inputs.project_brief }}
+          PROJECT_BRIEF: ${{ github.event.issue.body || inputs.project_brief }}
         run: python offline_site_builder.py
       - name: Executar QA estático independente da prévia
         if: success() && (github.event_name == 'issues' || inputs.execution_mode == 'offline')
