@@ -15,5 +15,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Compilar runtime e gerador offline
+        run: python -m py_compile agent_runtime.py offline_site_builder.py
       - name: Validar catálogo, prompts e HTML
         run: python scripts/validate_project.py
