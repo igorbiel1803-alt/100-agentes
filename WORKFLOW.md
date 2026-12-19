@@ -1,6 +1,6 @@
 # Fluxo de trabalho da equipe
 
-## Fases
+## Padrão criativo e técnico obrigatório\nAplicar `PREMIUM_STANDARD.md` em todas as fases. O runtime injeta o documento no contexto de cada especialista e do Diretor-geral. Após a auditoria inicial, o runtime executa até duas rodadas de revisão dos especialistas com base nas críticas do Diretor-geral e uma auditoria final. A revisão documental não substitui testes reais nem altera/publica automaticamente o site.\n\n## Fases
 1. **Briefing:** diretor-geral registra objetivo, público, páginas, funcionalidades, conteúdo confirmado, referências, prazo e critérios de aceite.
 2. **Planejamento:** UI/UX e arquitetura definem jornada e estrutura; design define direção visual; diretor-geral aprova o plano.
 3. **Produção paralela controlada:** design, conteúdo, layout, front-end, back-end e animações trabalham em tarefas com contratos e dependências explícitas.
