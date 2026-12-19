@@ -227,7 +227,12 @@ def run_offline_readiness(catalog):
 
 
 def main():
-    if os.getenv("EXECUTION_MODE", "offline").strip().lower() != "openai" or not API_KEY:
+    execution_mode = os.getenv("EXECUTION_MODE", "offline").strip().lower()
+    if execution_mode == "openai" and not API_KEY:
+        fail("modo OpenAI selecionado, mas OPENAI_API_KEY não está configurada. Selecione offline ou configure uma credencial válida.")
+    if execution_mode not in {"offline", "openai"}:
+        fail(f"EXECUTION_MODE inválido: {execution_mode}. Use offline ou openai.")
+    if execution_mode == "offline":
         try:
             catalog = json.loads((ROOT / "agents.json").read_text(encoding="utf-8"))
         except Exception as exc:
