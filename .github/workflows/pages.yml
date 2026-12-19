@@ -34,7 +34,7 @@ jobs:
       - name: Preparar site estático
         run: |
           mkdir -p _site
-          cp index.html agents.json CURRICULUM.md README.md PREMIUM_STANDARD.md VISUAL_REFERENCE_STANDARD.md AGENCY_PLAYBOOK.md INTEGRATION.md _site/
+          cp index.html agents.json CURRICULUM.md README.md PREMIUM_STANDARD.md VISUAL_REFERENCE_STANDARD.md VOLUME_6_SITE_DO_VIDEO.md AGENCY_PLAYBOOK.md INTEGRATION.md _site/
       - name: Enviar artefato
         uses: actions/upload-pages-artifact@v3
         with:
