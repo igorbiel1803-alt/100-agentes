@@ -56,10 +56,10 @@ audit = Audit()
 audit.feed(source)
 checks = {
     "doctype": source.lstrip().lower().startswith("<!doctype html>"),
-    "lang_pt_br": bool(re.search(r'<html[^>]+lang=["\\']pt-br["\\']', source, re.I)),
-    "viewport": bool(re.search(r'<meta[^>]+name=["\\']viewport["\\']', source, re.I)),
-    "title": bool(re.search(r"<title>\\s*[^<]+\\s*</title>", source, re.I)),
-    "meta_description": bool(re.search(r'<meta[^>]+name=["\\']description["\\']', source, re.I)),
+    "lang_pt_br": bool(re.search(r"<html[^>]+lang=['\"]pt-br['\"]", source, re.I)),
+    "viewport": bool(re.search(r"<meta[^>]+name=['\"]viewport['\"]", source, re.I)),
+    "title": bool(re.search(r"<title>\s*[^<]+\s*</title>", source, re.I)),
+    "meta_description": bool(re.search(r"<meta[^>]+name=['\"]description['\"]", source, re.I)),
     "one_main": audit.main_count == 1,
     "navigation": audit.nav_count >= 1,
     "h1": sum(1 for tag, text in audit.headings if tag == "h1" and text) == 1,
