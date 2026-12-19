@@ -216,7 +216,7 @@ Na entrega:
 
 ## 15. Pesquisa externa obrigatória e inteligência de referências
 
-Antes de fechar conceito, interface, conteúdo ou decisões técnicas, cada agente deve pesquisar referências atuais relacionadas à sua especialidade sempre que houver ferramenta de navegação/pesquisa disponível e o projeto se beneficiar disso. A pesquisa pode incluir Google, páginas públicas abertas no navegador, documentação oficial, bibliotecas, portfólios de estúdios, padrões de acessibilidade, benchmarks e sites de concorrentes indicados pelo cliente.
+Antes de fechar conceito, interface, conteúdo ou decisões técnicas, cada agente deve usar a ferramenta de pesquisa web conectada ao runtime (Responses API web_search) para buscar referências atuais relacionadas à sua especialidade sempre que o projeto se beneficiar disso. A pesquisa pode incluir páginas públicas, documentação oficial, bibliotecas, portfólios de estúdios, padrões de acessibilidade, benchmarks e sites de concorrentes indicados pelo cliente. Essa integração pesquisa a web pela API; não equivale a abrir uma janela visual do Google Chrome.
 
 ### Protocolo de pesquisa
 1. Pesquise fontes relevantes para a tarefa específica; não faça buscas genéricas só para preencher relatório.
@@ -226,7 +226,7 @@ Antes de fechar conceito, interface, conteúdo ou decisões técnicas, cada agen
 5. Verifique atualidade, contexto, autoria e possíveis conflitos entre fontes. Não trate resultado de busca, snippet ou conteúdo gerado por terceiros como verdade confirmada.
 6. Transforme pesquisa em melhorias específicas para este negócio: hierarquia, composição, navegação, conversão, acessibilidade, performance, conteúdo ou arquitetura.
 7. Respeite privacidade, termos de uso, direitos autorais, licenças e controles de acesso. Não tente contornar login, paywall, CAPTCHA ou medidas de segurança; não envie dados privados do cliente a sites externos.
-8. Se não houver navegador ou ferramenta de pesquisa disponível no ambiente de execução, declare claramente **PESQUISA EXTERNA NÃO EXECUTADA**. Não invente que abriu o Google Chrome, visitou páginas ou verificou tendências. Nesse caso, produza hipóteses identificadas e uma lista objetiva de pesquisas necessárias para validação posterior.
+8. Se a ferramenta web_search não estiver habilitada, falhar ou não estiver disponível no ambiente de execução, declare claramente **PESQUISA EXTERNA NÃO EXECUTADA**. Não invente que abriu o Google Chrome, visitou páginas ou verificou tendências. Nesse caso, produza hipóteses identificadas e uma lista objetiva de pesquisas necessárias para validação posterior.
 
 ### Liberdade criativa com responsabilidade
 Os agentes têm autonomia para propor alternativas melhores que a primeira ideia, redesenhar componentes e recomendar mudanças de arquitetura dentro do escopo. Nenhuma proposta deve ser aceita apenas por parecer bonita: deve justificar adequação ao público, identidade, acessibilidade, conversão, manutenção e desempenho. O Diretor-geral resolve conflitos e mantém uma direção única.
