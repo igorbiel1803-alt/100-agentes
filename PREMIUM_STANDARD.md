@@ -241,3 +241,8 @@ Ao detectar erro, contradição, baixa qualidade ou requisito esquecido:
 6. registre resultado antes de liberar a próxima etapa.
 
 "Corrigir na hora" significa iniciar a correção assim que o defeito for confirmado, não esconder falhas nem afirmar que a correção foi aplicada sem acesso e evidência. Não existe garantia honesta de 100% de ausência de erros. O objetivo é reduzir riscos com pesquisa, revisão independente, testes repetíveis e bloqueio de entregas defeituosas.
+
+
+## 16. Referência visual de sites de marca e produtos
+
+Aplicar também o documento `VISUAL_REFERENCE_STANDARD.md` quando o segmento do projeto for compatível. A referência fornecida pelo cliente deve orientar direção de arte, protagonismo do produto, ritmo das seções, catálogo, motion design, acabamento e experiência mobile, sem copiar assets ou identidade de terceiros. Para negócios de outros segmentos, adaptar os princípios de qualidade sem impor a paleta ou estética de milk-shake/açaí. O Diretor-geral #100 deve incluir os critérios desse documento na auditoria e registrar evidências; não declarar testes não executados.
