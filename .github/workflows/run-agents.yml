@@ -35,6 +35,8 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          OPENAI_RESEARCH_MODEL: ${{ vars.OPENAI_RESEARCH_MODEL }}
+          ENABLE_WEB_SEARCH: "true"
           PROJECT_BRIEF: ${{ inputs.project_brief }}
           AGENT_IDS: ${{ inputs.agent_ids }}
         run: python agent_runtime.py
