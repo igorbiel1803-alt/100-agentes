@@ -12,6 +12,14 @@ on:
         required: true
         default: "1,16,26,36,51,61,69,76,83,91"
         type: string
+      execution_mode:
+        description: "offline não usa créditos; openai chama a API e pode gerar custos"
+        required: true
+        default: offline
+        type: choice
+        options:
+          - offline
+          - openai
 
 permissions:
   contents: write
@@ -43,6 +51,7 @@ jobs:
       - name: Executar especialistas e revisão do Diretor-geral
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          EXECUTION_MODE: ${{ inputs.execution_mode }}
           # Sem chave, o runtime executa somente validação offline; não simula agentes de IA.
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
           OPENAI_RESEARCH_MODEL: ${{ vars.OPENAI_RESEARCH_MODEL }}
