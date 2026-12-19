@@ -227,7 +227,7 @@ def run_offline_readiness(catalog):
 
 
 def main():
-    if not API_KEY:
+    if os.getenv("EXECUTION_MODE", "offline").strip().lower() != "openai" or not API_KEY:
         try:
             catalog = json.loads((ROOT / "agents.json").read_text(encoding="utf-8"))
         except Exception as exc:
