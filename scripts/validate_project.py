@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Validação estrutural da Central de 100 Agentes antes de publicar."""
 import json
+import re
+import subprocess
+import tempfile
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -47,6 +50,13 @@ parser = MarkupCheck()
 parser.feed(html)
 require(parser.h1 == 1, f"expected one H1, found {parser.h1}")
 require(not parser.duplicates, f"duplicate HTML IDs: {parser.duplicates}")
+script_match = re.search(r"<script>(.*?)</script>", html, re.S | re.I)
+require(bool(script_match), "panel JavaScript missing")
+with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as js_file:
+    js_file.write(script_match.group(1))
+    js_file.flush()
+    node_check = subprocess.run(["node", "--check", js_file.name], capture_output=True, text=True)
+require(node_check.returncode == 0, "panel JavaScript syntax invalid: " + node_check.stderr[:1200])
 require("/iniciar" in html, "terminal command /iniciar missing")
 require("command-submit-github" in html, "project submission control missing")
 require("site-request.yml" in html, "official site request form link missing")
