@@ -18,9 +18,18 @@ if not BRIEF:
 
 def field(*labels):
     for label in labels:
-        match = re.search(r"(?im)^\s*" + re.escape(label) + r"\s*[:=-]\s*(.+?)\s*$", BRIEF)
-        if match:
-            return match.group(1).strip()
+        inline = re.search(
+            r"(?im)^\s*(?:#{1,6}\s*)?" + re.escape(label) + r"\s*[:=-]\s*(.+?)\s*$",
+            BRIEF,
+        )
+        if inline:
+            return inline.group(1).strip()
+        section = re.search(
+            r"(?ims)^\s*#{1,6}\s*" + re.escape(label) + r"\s*\r?\n(.*?)(?=^\s*#{1,6}\s+|\Z)",
+            BRIEF,
+        )
+        if section:
+            return section.group(1).strip()
     return ""
 
 def safe(value):
@@ -30,15 +39,15 @@ name = field("nome do negócio", "nome da empresa", "nome da marca", "marca", "e
 if not name:
     name = next((line.strip() for line in BRIEF.splitlines() if line.strip()), "Projeto")
 name = name[:90]
-business_type = field("ramo", "ramo de atividade", "segmento", "tipo de negócio")
-city = field("cidade", "cidade/região", "região", "localização")
-objective = field("objetivo principal", "objetivo", "meta do site")
+business_type = field("ramo de atividade", "ramo", "segmento", "tipo de negócio")
+city = field("cidade/região", "cidade", "região", "localização")
+objective = field("objetivo principal do site", "objetivo principal", "objetivo", "meta do site")
 audience = field("público-alvo", "publico-alvo", "público", "audiencia")
-whatsapp_raw = field("whatsapp", "telefone", "contato")
-instagram_raw = field("instagram", "instagram da empresa")
-address = field("endereço", "endereco", "localização", "localizacao")
-hours = field("horários", "horarios", "horário de funcionamento", "horario de funcionamento")
-description = field("descrição", "descricao", "sobre", "apresentação", "apresentacao")
+whatsapp_raw = field("whatsapp oficial", "whatsapp", "telefone", "contato")
+instagram_raw = field("instagram oficial", "instagram", "instagram da empresa")
+address = field("endereço oficial", "endereço", "endereco", "localização", "localizacao")
+hours = field("horários de funcionamento", "horários", "horarios", "horário de funcionamento", "horario de funcionamento")
+description = field("descrição do negócio", "descrição", "descricao", "sobre", "apresentação", "apresentacao")
 if not description:
     description = ("Site oficial" + (f" de {business_type.lower()}" if business_type else "") +
                    (f" em {city}" if city else "") + ".")
@@ -47,20 +56,28 @@ if not objective:
 
 def list_items(*labels):
     for label in labels:
-        match = re.search(r"(?ims)^\s*" + re.escape(label) + r"\s*[:=-]\s*(.*?)(?=^\s*[A-ZÁÉÍÓÚÂÊÔÃÕÇ][^:\n]{1,45}\s*[:=-]|\Z)", BRIEF)
+        patterns = [
+            r"(?ims)^\s*" + re.escape(label) + r"\s*[:=-]\s*(.*?)(?=^\s*[A-ZÁÉÍÓÚÂÊÔÃÕÇ][^:\n]{1,45}\s*[:=-]|\Z)",
+            r"(?ims)^\s*#{1,6}\s*" + re.escape(label) + r"\s*\r?\n(.*?)(?=^\s*#{1,6}\s+|\Z)",
+        ]
+        match = None
+        for pattern in patterns:
+            match = re.search(pattern, BRIEF)
+            if match:
+                break
         if match:
             raw = match.group(1)
             values = []
             for line in raw.splitlines():
                 line = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", line).strip()
-                if line:
+                if line and not line.startswith("#"):
                     values.append(line[:180])
             if not values:
                 values = [x.strip()[:180] for x in re.split(r"[;|]", raw) if x.strip()]
             return values[:9]
-    return []
+    return ""
 
-items = list_items("serviços", "servicos", "produtos", "cardápio", "cardapio", "especialidades", "o que oferece")
+items = list_items("produtos e serviços", "produtos e servicos", "serviços", "servicos", "produtos", "cardápio", "cardapio", "especialidades", "o que oferece")
 if not items:
     items = list_items("diferenciais", "benefícios", "beneficios")
 digits = re.sub(r"\D", "", whatsapp_raw)
