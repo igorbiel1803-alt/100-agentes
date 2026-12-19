@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 API_URL = os.getenv("OPENAI_API_URL", "https://api.openai.com/v1/chat/completions")
-MODEL = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
+MODEL = (os.getenv("OPENAI_MODEL") or "gpt-4.1-mini").strip()
 API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
 BRIEF = os.getenv("PROJECT_BRIEF", "").strip()
 RAW_IDS = os.getenv("AGENT_IDS", "1,16,26,36,51,61,69,76,83,91").strip()
