@@ -29,6 +29,8 @@ jobs:
           python -m py_compile agent_runtime.py
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Preparar site estático
         run: |
           mkdir -p _site
