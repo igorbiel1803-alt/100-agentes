@@ -9,6 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 API_URL = os.getenv("OPENAI_API_URL", "https://api.openai.com/v1/chat/completions")
 MODEL = (os.getenv("OPENAI_MODEL") or "gpt-4.1-mini").strip()
+RESEARCH_MODEL = (os.getenv("OPENAI_RESEARCH_MODEL") or "gpt-6.3-astra").strip()
+RESPONSES_API_URL = os.getenv("OPENAI_RESPONSES_API_URL", "https://api.openai.com/v1/responses")
+WEB_SEARCH_ENABLED = os.getenv("ENABLE_WEB_SEARCH", "true").strip().lower() in {"1", "true", "yes", "on"}
 API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
 BRIEF = os.getenv("PROJECT_BRIEF", "").strip()
 RAW_IDS = os.getenv("AGENT_IDS", "1,16,26,36,51,61,69,76,83,91").strip()
@@ -20,17 +23,32 @@ def fail(message):
     raise SystemExit(1)
 
 
-def call_model(system_prompt, user_prompt):
-    payload = {
-        "model": MODEL,
-        "temperature": 0.2,
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt},
-        ],
-    }
+def call_model(system_prompt, user_prompt, use_web_search=True):
+    search_this_call = WEB_SEARCH_ENABLED and use_web_search
+    if search_this_call:
+        payload = {
+            "model": RESEARCH_MODEL,
+            "tools": [{"type": "web_search", "search_context_size": "medium"}],
+            "max_tool_calls": 2,
+            "input": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+        }
+        endpoint = RESPONSES_API_URL
+    else:
+        payload = {
+            "model": MODEL,
+            "temperature": 0.2,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+        }
+        endpoint = API_URL
+
     request = urllib.request.Request(
-        API_URL,
+        endpoint,
         data=json.dumps(payload).encode("utf-8"),
         headers={
             "Authorization": f"Bearer {API_KEY}",
@@ -39,17 +57,46 @@ def call_model(system_prompt, user_prompt):
         method="POST",
     )
     try:
-        with urllib.request.urlopen(request, timeout=180) as response:
+        with urllib.request.urlopen(request, timeout=300 if search_this_call else 180) as response:
             data = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:1800]
-        fail(f"provedor respondeu HTTP {exc.code}: {detail}")
+        mode = "Responses API com pesquisa web" if search_this_call else "Chat Completions"
+        fail(f"{mode} respondeu HTTP {exc.code}: {detail}")
     except (urllib.error.URLError, TimeoutError) as exc:
         fail(f"não foi possível conectar ao provedor: {exc}")
+
+    if search_this_call:
+        output_parts = []
+        citations = []
+        for item in data.get("output", []):
+            if item.get("type") != "message":
+                continue
+            for part in item.get("content", []):
+                if part.get("type") not in {"output_text", "text"}:
+                    continue
+                text = (part.get("text") or "").strip()
+                if text:
+                    output_parts.append(text)
+                for annotation in part.get("annotations", []):
+                    if annotation.get("type") == "url_citation":
+                        citation = annotation.get("url_citation", annotation)
+                        url = citation.get("url")
+                        title = citation.get("title") or url
+                        if url and url not in [entry[1] for entry in citations]:
+                            citations.append((title, url))
+        content = "\n\n".join(output_parts).strip()
+        if not content:
+            fail("Responses API não retornou texto utilizável após a pesquisa web.")
+        if citations:
+            content += "\n\n### Fontes consultadas pela pesquisa web\n"
+            content += "\n".join(f"- [{title}]({url})" for title, url in citations)
+        return content
+
     choices = data.get("choices") or []
     if not choices:
         fail("o provedor não retornou uma resposta utilizável")
-    return choices[0].get("message", {}).get("content", "").strip()
+    return (choices[0].get("message", {}).get("content") or "").strip()
 
 
 def save_report(path, title, content):
@@ -85,7 +132,7 @@ def main():
     reports_dir = ROOT / "agent-reports"
     reports_dir.mkdir(exist_ok=True)
     results = []
-    print(f"Executando {len(selected)} especialistas e o Diretor-geral. Modelo: {MODEL}")
+    print(f"Executando {len(selected)} especialistas e o Diretor-geral. Modelo: {RESEARCH_MODEL if WEB_SEARCH_ENABLED else MODEL}. Pesquisa web: {'ATIVA' if WEB_SEARCH_ENABLED else 'DESATIVADA'}")
 
     for agent_id in selected:
         agent = by_id[agent_id]
@@ -104,7 +151,7 @@ def main():
             "testes necessários e status PASSOU/FALHOU/NÃO TESTADO/BLOQUEADO. Não afirme que alterou repositórios, "
             "publicou páginas ou executou testes externos."
         )
-        content = call_model(agent["system_prompt"], user_prompt)
+        content = call_model(agent["system_prompt"], user_prompt, use_web_search=True)
         save_report(
             reports_dir / f"agent-{agent_id:03d}.md",
             f"Agente #{agent_id:03d} — {agent['name']} ({agent['department']})",
@@ -113,7 +160,7 @@ def main():
         results.append({"id": agent_id, "name": agent["name"], "department": agent["department"], "report": content})
         time.sleep(0.4)
 
-    def director_review(revision_label):
+    def director_review(revision_label, use_web_search=True):
         review_prompt = (
             "PADRÃO MESTRE OBRIGATÓRIO:\n" + premium_standard + "\n\n"
             f"BRIEFING ORIGINAL:\n{BRIEF}\n\n"
@@ -130,7 +177,7 @@ def main():
               "Finalize com APROVADO PARA PRÓXIMA ETAPA ou BLOQUEADO. "
               "Não confunda análise de IA com site implementado, teste real de navegador ou publicação."
         )
-        return call_model(director["system_prompt"], review_prompt)
+        return call_model(director["system_prompt"], review_prompt, use_web_search=use_web_search)
 
     print("Auditoria inicial do Diretor-geral #100")
     review = director_review("revisão inicial")
@@ -151,7 +198,7 @@ def main():
                 "ao seu escopo, justifique objetivamente. Não alegue execução externa ou testes não realizados. "
                 "Termine com lista de correções feitas, itens ainda pendentes e status de cada critério."
             )
-            revised = call_model(agent["system_prompt"], correction_prompt)
+            revised = call_model(agent["system_prompt"], correction_prompt, use_web_search=False)
             if revised.strip() != item["report"].strip():
                 changed = True
             item["report"] = revised
@@ -161,7 +208,7 @@ def main():
                 revised,
             )
             time.sleep(0.3)
-        review = director_review(f"após rodada de correção {round_number}")
+        review = director_review(f"após rodada de correção {round_number}", use_web_search=False)
         save_report(
             reports_dir / f"director-general-review-round-{round_number}.md",
             f"Auditoria do Diretor-geral #100 — rodada {round_number}",
