@@ -50,7 +50,7 @@ def main():
     (REPORTS / "master-qa-checklist.md").write_text(checklist, encoding="utf-8")
     summary = {
         "governance_reports_generated": 12,
-        "groups": list(GROUPS.keys()),
+        "groups": {key: {"first_id": bounds[0], "last_id": bounds[1]} for key, bounds in GROUPS.items()},
         "group_reviews_status": "NOT_TESTED",
         "human_approval": "PENDING",
         "ai_agents_executed": False,
