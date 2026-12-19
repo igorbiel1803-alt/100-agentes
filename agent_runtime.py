@@ -142,7 +142,7 @@ def main():
             f"{premium_standard}\n\n"
             f"BRIEFING DESTE PROJETO:\n{BRIEF}\n\n"
             "Execute sua especialidade exclusivamente, com profundidade e decisões específicas para este negócio. "
-            "PESQUISA: use navegador/pesquisa externa somente se essa ferramenta estiver realmente disponível nesta execução; pesquise referências atuais da sua especialidade, priorize fontes oficiais e registre URLs, data e achados. Se não houver ferramenta de navegação, escreva PESQUISA EXTERNA NÃO EXECUTADA e não finja ter usado Google Chrome. "
+            "PESQUISA: use a ferramenta web_search da Responses API nesta análise para pesquisar referências atuais da sua especialidade; priorize documentação oficial e registre URLs, data de consulta e achados. A pesquisa é web pela API, não uma janela visual do Google Chrome. Se a ferramenta falhar ou não estiver disponível, escreva PESQUISA EXTERNA NÃO EXECUTADA e não invente fontes. "
             "AUTONOMIA: proponha melhorias originais e específicas, compare alternativas e justifique decisões por público, marca, acessibilidade, conversão, desempenho e manutenção. "
             "CORREÇÃO IMEDIATA: se identificar defeito ou contradição, descreva causa, impacto e correção exata; aplique apenas se tiver acesso autorizado, depois repita o teste e a regressão. Se não puder alterar arquivos, forneça patch/instrução exata e marque pendente. "
             "Não resuma o padrão mestre: aplique-o. Se faltar informação essencial, formule no máximo três perguntas objetivas "
