@@ -117,7 +117,7 @@ const bar=document.querySelector('#command-progress');
 const progressLabel=document.querySelector('#command-progress-label');
 const counter=document.querySelector('#brief-counter');
 const endpoint='https://wevoivlurpeqeuyvpxas.supabase.co/functions/v1/dispatch-site';
-const turnstileSiteKey='CONFIGURE_TURNSTILE_SITE_KEY';
+const turnstileSiteKey='1x00000000000000000000AA';
 let turnstileToken='';
 function log(prefix,message){const p=el('p','command-line');const tag=el('span','tag',prefix);p.append(tag,document.createTextNode(' '+message));chat.append(p);chat.scrollTop=chat.scrollHeight}
 function updateReady(){const n=briefInput.value.trim().length;counter.textContent=n.toLocaleString('pt-BR')+' / 8.000 caracteres (mínimo 30)';submitButton.disabled=n<30||n>8000||!turnstileToken}
