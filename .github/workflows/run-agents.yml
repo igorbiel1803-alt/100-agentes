@@ -43,6 +43,7 @@ jobs:
       - name: Executar especialistas e revisão do Diretor-geral
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          # Sem chave, o runtime executa somente validação offline; não simula agentes de IA.
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
           OPENAI_RESEARCH_MODEL: ${{ vars.OPENAI_RESEARCH_MODEL }}
           ENABLE_WEB_SEARCH: "true"
