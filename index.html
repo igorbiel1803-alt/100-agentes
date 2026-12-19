@@ -16,6 +16,36 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding-top:20px;color:v
 @keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{50%{box-shadow:0 0 0 8px #72e2bd08}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){main{padding:25px 15px 45px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.grid{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr}.hero{padding-top:20px}.hero p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Central de comando — terminal verde */
+.command-center{margin:42px 0;border:1px solid #1d5d3d;border-radius:18px;overflow:hidden;background:#030b08;box-shadow:0 24px 70px #0008,0 0 36px #00ff7720;color:#d8ffe5;position:relative}
+.command-center:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background:repeating-linear-gradient(0deg,transparent 0 3px,#19ff7830 4px,transparent 5px 7px);mix-blend-mode:screen}
+.command-head{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid #17462e;background:linear-gradient(90deg,#061b10,#07120c)}
+.command-brand{font:800 11px/1.4 ui-monospace,monospace;letter-spacing:.16em;color:#62ff9b;text-transform:uppercase}
+.command-state{font:11px ui-monospace,monospace;color:#7fbd95}
+.command-led{display:inline-block;width:7px;height:7px;background:#35ff7a;border-radius:50%;box-shadow:0 0 12px #35ff7a;margin-right:8px}
+.command-body{position:relative;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px}
+.command-chat{min-height:330px;max-height:560px;overflow:auto;padding:4px 10px 4px 2px;scrollbar-color:#1c7544 #07130c}
+.command-line{font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:#c9f8d7;margin:0 0 13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.command-line .tag{color:#53ff94}.command-line .muted{color:#78a88a}.command-line .question{color:#e1ffe9}
+.command-controls{display:flex;gap:9px;margin-top:14px}
+.command-input{min-width:0;flex:1;background:#06150c;border:1px solid #236b42;border-radius:9px;padding:13px 14px;color:#e4ffec;font:13px ui-monospace,monospace;outline:none}
+.command-input:focus{border-color:#49ff91;box-shadow:0 0 0 3px #39ff8520}
+.command-send,.command-copy{border:1px solid #38d878;border-radius:9px;background:#0b2a18;color:#9bffbb;font:800 12px ui-monospace,monospace;padding:0 16px;cursor:pointer;min-height:44px}
+.command-send:hover,.command-copy:hover{background:#124526}
+.command-side{border-left:1px solid #17462e;padding-left:16px}
+.command-side h3{font:800 11px ui-monospace,monospace;color:#66ff9c;letter-spacing:.12em;margin:3px 0 12px}
+.command-meter{height:6px;border-radius:8px;background:#102719;overflow:hidden;margin:10px 0}
+.command-meter span{display:block;width:0;height:100%;background:linear-gradient(90deg,#13a84f,#68ff9e);transition:width .25s}
+.command-count{font:24px ui-monospace,monospace;color:#d7ffe3}
+.command-small{font:11px/1.6 ui-monospace,monospace;color:#83aa90}
+.command-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.command-actions button{border:1px solid #286d46;background:#0a1d11;color:#9effb9;border-radius:8px;padding:8px 10px;font:11px ui-monospace,monospace;cursor:pointer}
+.command-actions button:disabled{opacity:.35;cursor:not-allowed}
+.command-blink{display:inline-block;width:7px;height:14px;vertical-align:middle;background:#65ff9d;animation:termblink 1s steps(2,start) infinite}
+@keyframes termblink{to{visibility:hidden}}
+@media(max-width:760px){.command-body{grid-template-columns:1fr}.command-side{border-left:0;border-top:1px solid #17462e;padding:14px 0 0}.command-chat{min-height:250px;max-height:420px}.command-controls{flex-direction:column}.command-send{min-height:46px}}
+@media(prefers-reduced-motion:reduce){.command-meter span{transition:none}.command-blink{animation:none}}
 </style></head>
 <body><main>
 <header class="hero"><div class="hero-top"><div class="eyebrow">Estúdio digital • operação especializada</div><div class="status"><i class="pulse"></i> Catálogo disponível</div></div><h1><span>Central de 100 Agentes</span></h1><p>Uma equipe multidisciplinar organizada para projetar, desenvolver, animar, testar e publicar experiências digitais com padrão profissional.</p></header>
@@ -23,6 +53,35 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding-top:20px;color:v
 <div class="section-head"><div><h2>Equipe e responsabilidades</h2><p>Pesquise por função, especialidade ou departamento. Abra cada perfil para ver suas entregas.</p></div></div>
 <div class="toolbar"><input id="search" type="search" placeholder="Buscar agente, função ou competência..." aria-label="Buscar agente"><select id="department" aria-label="Filtrar departamento"><option value="">Todos os departamentos</option></select></div>
 <section id="grid" class="grid" aria-live="polite" aria-label="Lista de agentes"></section>
+<section class="command-center" id="command-center" aria-label="Terminal de comando da equipe">
+  <div class="command-head">
+    <div><div class="command-brand"><span class="command-led"></span>Central de comando // 100 agentes</div><div class="command-state" id="command-state">SISTEMA EM ESPERA — AGUARDANDO COMANDO</div></div>
+    <div class="command-state">SECURE SESSION • PT-BR</div>
+  </div>
+  <div class="command-body">
+    <div>
+      <div class="command-chat" id="command-chat" role="log" aria-live="polite">
+        <p class="command-line"><span class="tag">[SISTEMA]</span> Terminal pronto. Digite <b>iniciar todas</b> para convocar os 99 especialistas e o Diretor-geral.</p>
+        <p class="command-line"><span class="tag">[ASSISTENTE]</span> Olá, bom dia, senhor. O que precisamos fazer hoje?</p>
+      </div>
+      <form class="command-controls" id="command-form">
+        <input class="command-input" id="command-input" autocomplete="off" placeholder="Digite: iniciar todas" aria-label="Comando ou resposta">
+        <button class="command-send" type="submit">ENVIAR ↵</button>
+      </form>
+      <div class="command-actions"><button type="button" id="command-skip" disabled>PULAR PERGUNTA</button><button type="button" id="command-reset">REINICIAR BRIEFING</button><button type="button" class="command-copy" id="command-copy" disabled>COPIAR BRIEFING FINAL</button></div>
+    </div>
+    <aside class="command-side">
+      <h3>STATUS DA OPERAÇÃO</h3>
+      <div class="command-count" id="command-count">000 / 100</div>
+      <div class="command-meter"><span id="command-progress"></span></div>
+      <div class="command-small" id="command-progress-label">Aguardando comando inicial.</div>
+      <div style="height:16px"></div>
+      <h3>EQUIPE CONVOCADA</h3>
+      <div class="command-small">99 especialistas por função<br>01 Diretor-geral #100<br><br>Questionário individual por especialidade. Respostas ficam nesta sessão do navegador até copiar o briefing.</div>
+    </aside>
+  </div>
+</section>
+
 <div class="notice"><b>Operação da equipe:</b> os 100 perfis possuem instruções especializadas. A execução de IA é iniciada manualmente pelo GitHub Actions, com os especialistas selecionados e revisão obrigatória do Diretor-geral (#100). Para ativar chamadas reais, um responsável autorizado precisa configurar a credencial privada do provedor conforme <a href="INTEGRATION.md">o guia de integração</a>. Os relatórios são entregues como artefato; implementação, testes reais e publicação continuam sujeitos a validação técnica.</div>
 <footer><span>Central de 100 Agentes • Estúdio Digital</span><span><a href="CURRICULUM.md">Trilha técnica</a> · <a href="https://github.com/igorbiel1803-alt/100-agentes">Código-fonte no GitHub</a></span></footer>
 </main>
@@ -45,5 +104,22 @@ const det=el('details','details'),sum=el('summary','','Ver atribuições profiss
 list(det,'Responsabilidades',a.responsibilities);list(det,'Entregáveis',a.deliverables);list(det,'Critérios de qualidade',a.quality_gate);c.append(det);grid.append(c)});
 }
 search.addEventListener('input',render);filter.addEventListener('change',render);render();
-}).catch(e=>{grid.append(el('div','empty',e.message+'. Verifique se agents.json está publicado junto com esta página.'))});
+
+/* Fluxo de briefing conversacional da equipe */
+const chat=document.querySelector('#command-chat'),form=document.querySelector('#command-form'),input=document.querySelector('#command-input');
+const state=document.querySelector('#command-state'),count=document.querySelector('#command-count'),bar=document.querySelector('#command-progress'),progressLabel=document.querySelector('#command-progress-label');
+const skip=document.querySelector('#command-skip'),reset=document.querySelector('#command-reset'),copy=document.querySelector('#command-copy');
+let mode='idle',projectDescription='',questionIndex=-1,questionAgents=[],answers=[],finalBrief='';
+function log(prefix,message,kind=''){const p=el('p','command-line');const tag=el('span','tag',prefix);p.append(tag,document.createTextNode(' '+message));if(kind==='question')p.classList.add('question');chat.append(p);chat.scrollTop=chat.scrollHeight}
+function updateProgress(done,total,label){count.textContent=String(done).padStart(3,'0')+' / '+String(total).padStart(3,'0');bar.style.width=(total?done/total*100:0)+'%';progressLabel.textContent=label}
+function makeQuestion(agent){const duty=(agent.responsibilities||[]).find(x=>x.length>35&&!/trabalhar com os agentes|responde ao diretor/i.test(x))||agent.mission;return 'Agente #'+String(agent.id).padStart(3,'0')+' — '+agent.name+' ('+agent.department+'). Para executar sua responsabilidade — '+duty+' — quais requisitos, dados, referências ou decisões precisamos considerar neste projeto? Seja específico.'}
+function askCurrent(){if(questionIndex>=questionAgents.length){finishBrief();return}const a=questionAgents[questionIndex];state.textContent='ENTREVISTA ESPECIALIZADA // AGENTE '+String(a.id).padStart(3,'0');log('[AGENTE #'+a.id+']',makeQuestion(a),'question');updateProgress(questionIndex+1,100,'Entrevistando especialistas — '+(questionIndex+1)+' de 99.');skip.disabled=false}
+function startAll(){mode='description';questionAgents=agents.filter(a=>a.id!==100).sort((a,b)=>a.id-b.id);answers=[];questionIndex=-1;finalBrief='';copy.disabled=true;log('[COMANDO]','INICIAR TODAS reconhecido. Convocando 99 especialistas e o Diretor-geral #100.');log('[SISTEMA]','Olá, bom dia, senhor. O que precisamos fazer hoje? Descreva o site que deseja criar: negócio, objetivo e ideia principal.');state.textContent='EQUIPE CONVOCADA // AGUARDANDO BRIEFING';updateProgress(0,100,'Aguardando a descrição inicial do projeto.')}
+function nextQuestion(){questionIndex++;askCurrent()}
+function finishBrief(){mode='done';state.textContent='BRIEFING CONSOLIDADO // PRONTO PARA ENVIO';const qa=answers.map(x=>'AGENTE #'+x.id+' — '+x.name+'\nPergunta: '+x.question+'\nResposta: '+(x.answer||'[Não informado — validar com o agente]')).join('\n\n');finalBrief='PROJETO DE SITE — BRIEFING DO CLIENTE\n\nDESCRIÇÃO INICIAL:\n'+projectDescription+'\n\nENTREVISTA DOS 99 ESPECIALISTAS:\n'+qa+'\n\nPADRÃO OBRIGATÓRIO: aplicar PREMIUM_STANDARD.md. Incluir os IDs 1 a 99 e o Diretor-geral #100. Não inventar dados. Corrigir falhas antes de avançar. Relatar evidências e marcar itens não testados.\n\nAGENT_IDS: '+questionAgents.map(a=>a.id).join(',');log('[DIRETOR-GERAL #100]','Entrevista concluída. O briefing foi consolidado. Copie o texto e use-o na execução do workflow do GitHub Actions.');log('[SISTEMA]','A página coleta e organiza as respostas; para chamar as IAs de verdade, ainda é necessário executar o workflow com a chave privada do provedor configurada.');updateProgress(100,100,'99 entrevistas registradas; Diretor-geral incluído na próxima execução.');copy.disabled=false;skip.disabled=true}
+form.addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;log('[VOCÊ]',value);input.value='';if(mode==='idle'){if(/iniciar todas/i.test(value)){startAll()}else{log('[SISTEMA]','Para iniciar a entrevista completa, digite exatamente: iniciar todas.')}}else if(mode==='description'){projectDescription=value;log('[SISTEMA]','Descrição recebida. Agora cada especialista fará uma pergunta ligada à sua função. Você pode responder ou pular qualquer pergunta.');nextQuestion()}else if(mode==='questions'){const a=questionAgents[questionIndex];answers.push({id:a.id,name:a.name,question:makeQuestion(a),answer:value});nextQuestion()}else if(mode==='done'){log('[SISTEMA]','Briefing final já foi consolidado. Use COPIAR BRIEFING FINAL ou reinicie para outro projeto.')}}); 
+skip.addEventListener('click',()=>{if(mode!=='questions')return;const a=questionAgents[questionIndex];answers.push({id:a.id,name:a.name,question:makeQuestion(a),answer:''});log('[VOCÊ]','Pergunta do agente #'+a.id+' marcada para confirmar depois.');nextQuestion()});
+reset.addEventListener('click',()=>{mode='idle';projectDescription='';questionIndex=-1;questionAgents=[];answers=[];finalBrief='';chat.replaceChildren();log('[SISTEMA]','Sessão reiniciada. Digite iniciar todas para começar.');state.textContent='SISTEMA EM ESPERA — AGUARDANDO COMANDO';updateProgress(0,100,'Aguardando comando inicial.');skip.disabled=true;copy.disabled=true});
+copy.addEventListener('click',async()=>{if(!finalBrief)return;try{await navigator.clipboard.writeText(finalBrief);log('[SISTEMA]','Briefing copiado. Abra o GitHub Actions e cole o texto no campo PROJECT_BRIEF.')}catch(e){const area=el('textarea','command-input');area.value=finalBrief;chat.append(area);log('[SISTEMA]','Cópia automática indisponível. Selecione e copie o texto exibido acima.')}});
+});
 </script></body></html>
