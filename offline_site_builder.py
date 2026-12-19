@@ -49,13 +49,18 @@ if not objective:
 
 def list_items(*labels):
     for label in labels:
-        match = re.search(r"(?ims)^\s*" + re.escape(label) + r"\s*[:=-]\s*(.*?)(?=^\s*[A-ZÁÉÍÓÚÂÊÔÃÕÇ][^:\n]{1,45}\s*[:=-]|\Z)", BRIEF)
+        # Accept bullet lists in plain-text briefs and GitHub issue-form sections.
+        patterns = [
+            r"(?ims)^\\s*" + re.escape(label) + r"\\s*[:=-]\\s*(.*?)(?=^\\s*[A-ZÁÉÍÓÚÂÊÔÃÕÇ][^:\\n]{1,45}\\s*[:=-]|\\Z)",
+            r"(?ims)^\\s*#{1,6}\\s*" + re.escape(label) + r"\\s*\\r?\\n(.*?)(?=^\\s*#{1,6}\\s+|\\Z)",
+        ]
+        match = next((re.search(pattern, BRIEF) for pattern in patterns if re.search(pattern, BRIEF)), None)
         if match:
             raw = match.group(1)
             values = []
             for line in raw.splitlines():
-                line = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", line).strip()
-                if line:
+                line = re.sub(r"^\\s*(?:[-*•]|\\d+[.)])\\s*", "", line).strip()
+                if line and not line.startswith("#"):
                     values.append(line[:180])
             if not values:
                 values = [x.strip()[:180] for x in re.split(r"[;|]", raw) if x.strip()]
